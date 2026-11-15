@@ -2,7 +2,7 @@
     <div style="margin:auto">
         <div class="qimendunjia-9gong-grid">
             <!-- -->
-            <div class="qimendunjia-9gong-grid-cell qimendunjia-9gong-grid-cell-outer" style="border-top-left-radius: 5px" gong="巽">
+            <div class="qimendunjia-9gong-grid-cell{{d.yangDun?' qimendunjia-9gong-grid-cell-outer':''}}" style="border-top-left-radius: 5px" gong="巽">
                 <div>{{d["巽"].kongwang?"〇":""}}</div>
                 <div>{{d["巽"].shen}}</div>
                 <div class="qimen-pan-ma" style="text-align: right;">{{d["巽"].ma?"马":""}}
@@ -26,7 +26,7 @@
                     <span class='{{d["巽"].dipan_jixing||""}}{{d["巽"].dipan_rumu||""}}'>{{d["巽"].dipan}}</span>
                 </div>
             </div>
-            <div class="qimendunjia-9gong-grid-cell" gong="离">
+            <div class="qimendunjia-9gong-grid-cell{{d.yangDun?'':' qimendunjia-9gong-grid-cell-outer'}}" gong="离">
                 <div>{{d["离"].kongwang?"〇":""}}</div>
                 <div>{{d["离"].shen}}</div>
                 <div></div>
@@ -49,7 +49,7 @@
                     <span class='{{d["离"].dipan_jixing||""}}{{d["离"].dipan_rumu||""}}'>{{d["离"].dipan}}</span>
                 </div>
             </div>
-            <div class="qimendunjia-9gong-grid-cell" style="border-top-right-radius: 5px" gong="坤">
+            <div class="qimendunjia-9gong-grid-cell{{d.yangDun?'':' qimendunjia-9gong-grid-cell-outer'}}" style="border-top-right-radius: 5px" gong="坤">
                 <div>{{d["坤"].kongwang?"〇":""}}</div>
                 <div>{{d["坤"].shen}}</div>
                 <div class="qimen-pan-ma" style="text-align: right;">{{d["坤"].ma?"马":""}}</div>
@@ -72,7 +72,7 @@
                     <span class='{{d["坤"].dipan_jixing||""}}{{d["坤"].dipan_rumu||""}}'>{{d["坤"].dipan}}</span></div>
             </div>
             <!-- -->
-            <div class="qimendunjia-9gong-grid-cell qimendunjia-9gong-grid-cell-outer" gong="震">
+            <div class="qimendunjia-9gong-grid-cell{{d.yangDun?' qimendunjia-9gong-grid-cell-outer':''}}" gong="震">
                 <div>{{d["震"].kongwang?"〇":""}}</div>
                 <div>{{d["震"].shen}}</div>
                 <div></div>
@@ -108,7 +108,7 @@
                 <div></div>
                 <div style="text-align: right;">{{d["中"].dipan}}</div>
             </div>
-            <div class="qimendunjia-9gong-grid-cell" gong="兑">
+            <div class="qimendunjia-9gong-grid-cell{{d.yangDun?'':' qimendunjia-9gong-grid-cell-outer'}}" gong="兑">
                 <div>{{d["兑"].kongwang?"〇":""}}</div>
                 <div>{{d["兑"].shen}}</div>
                 <div></div>
@@ -132,7 +132,7 @@
                 </div>
             </div>
             <!-- -->
-            <div class="qimendunjia-9gong-grid-cell qimendunjia-9gong-grid-cell-outer" style="border-bottom-left-radius: 5px" gong="艮">
+            <div class="qimendunjia-9gong-grid-cell{{d.yangDun?' qimendunjia-9gong-grid-cell-outer':''}}" style="border-bottom-left-radius: 5px" gong="艮">
                 <div>{{d["艮"].kongwang?"〇":""}}</div>
                 <div>{{d["艮"].shen}}</div>
                 <div class="qimen-pan-ma" style="text-align: right;">{{d["艮"].ma?"马":""}}</div>
@@ -155,7 +155,7 @@
                     <span class='{{d["艮"].dipan_jixing||""}}{{d["艮"].dipan_rumu||""}}'>{{d["艮"].dipan||""}}</span>
                 </div>
             </div>
-            <div class="qimendunjia-9gong-grid-cell qimendunjia-9gong-grid-cell-outer" gong="坎">
+            <div class="qimendunjia-9gong-grid-cell{{d.yangDun?' qimendunjia-9gong-grid-cell-outer':''}}" gong="坎">
                 <div>{{d["坎"].kongwang?"〇":""}}</div>
                 <div>{{d["坎"].shen}}</div>
                 <div></div>
@@ -178,7 +178,7 @@
                     <span class='{{d["坎"].dipan_jixing||""}}{{d["坎"].dipan_rumu||""}}'>{{d["坎"].dipan||""}}</span>
                 </div>
             </div>
-            <div class="qimendunjia-9gong-grid-cell" style="border-bottom-right-radius: 5px" gong="乾">
+            <div class="qimendunjia-9gong-grid-cell{{d.yangDun?'':' qimendunjia-9gong-grid-cell-outer'}}" style="border-bottom-right-radius: 5px" gong="乾">
                 <div>{{d["乾"].kongwang?"〇":""}}</div>
                 <div>{{d["乾"].shen}}</div>
                 <div class="qimen-pan-ma" style="text-align: right;">{{d["乾"].ma?"马":""}}</div>

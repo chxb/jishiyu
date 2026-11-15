@@ -1438,6 +1438,8 @@ layui.define(function (exports) {
             anganType===1
             ?panAnganByZhishi(board, gz[3][0], shunhead, zfzs["值使门宫"][0], yinYang=="阳遁")
             :panAnganByMen(board);
+            // 阳遁（冬至后）外四宫为坎艮震巽，阴遁（夏至后）外四宫为离坤兑乾
+            board.yangDun = yinYang === "阳遁";
 
             return {
                 "lunar": this.lunar,
