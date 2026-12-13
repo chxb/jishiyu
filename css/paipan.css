@@ -2720,3 +2720,175 @@ td {
         width: calc(100% - 220px);
     }
 }
+
+/* ===== 五运六气 ===== */
+.wylq-seg {
+    display: inline-flex;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+.wylq-seg-item {
+    padding: 2px 14px;
+    font-size: 13px;
+    color: #666;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+}
+.wylq-seg-item.active {
+    background: var(--theme-color);
+    color: #fff;
+}
+.wylq-tags {
+    margin-top: 4px;
+}
+.wylq-tag {
+    display: inline-block;
+    margin: 2px 4px 0 0;
+    padding: 1px 8px;
+    font-size: 12px;
+    color: var(--theme-color);
+    border: 1px solid var(--theme-color);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.wylq-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 8px 12px 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+}
+.wylq-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 2px;
+    font-size: 13px;
+    color: #666;
+    cursor: pointer;
+    user-select: none;
+    border-right: 1px solid #eee;
+}
+.wylq-tab:last-child {
+    border-right: none;
+}
+.wylq-tab.active {
+    background: var(--theme-color);
+    color: #fff;
+    font-weight: 600;
+}
+.wylq-analysis {
+    margin: 8px 12px 4px;
+}
+.wylq-card {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 12px 12px 8px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+.wylq-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+    padding-left: 2px;
+}
+.wylq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.wylq-grid-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+.wylq-cell {
+    background: #f5f6f8;
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    min-height: 56px;
+    box-sizing: border-box;
+}
+.wylq-cell-label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 4px;
+}
+.wylq-cell-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.35;
+    word-break: break-all;
+}
+.wylq-cell-full {
+    grid-column: 1 / -1;
+}
+.wylq-year-link {
+    display: block;
+    text-align: center;
+    margin: 4px 0 8px;
+    font-size: 14px;
+    color: var(--theme-color);
+    cursor: pointer;
+}
+.wylq-pan {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 4px 2px 0;
+    box-sizing: border-box;
+}
+.wylq-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    touch-action: manipulation;
+}
+.wylq-sector {
+    cursor: pointer;
+}
+.wylq-fan {
+    fill: #2a2420;
+    font-weight: 700;
+    pointer-events: none;
+}
+.wylq-fan-sub {
+    fill: #2a2420;
+    font-weight: 700;
+}
+.wylq-jieqi-tick {
+    pointer-events: none;
+}
+.wylq-center-title {
+    font-size: 16px;
+    font-weight: 700;
+    pointer-events: none;
+}
+.wylq-center-sub {
+    font-size: 12px;
+    fill: #333;
+    font-weight: 600;
+    pointer-events: none;
+}
+.wylq-footer {
+    margin: 6px 14px 16px;
+    text-align: center;
+}
+.wylq-current {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #333;
+}
+.wylq-note {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #999;
+}

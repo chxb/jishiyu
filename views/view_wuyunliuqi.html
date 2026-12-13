@@ -1,0 +1,46 @@
+<div data-view="view_wuyunliuqi" data-title="五运六气" data-showfooter="false" data-left-actions="back,share"
+    style="display: none;" class="app-view">
+    <table style="text-align: center;" class="layui-table" lay-even="" lay-size="sm" lay-skin="nob">
+        <colgroup>
+            <col width="18%">
+            <col>
+        </colgroup>
+        <tr>
+            <td class="qimen-table-header">日期</td>
+            <td id="wylq_date"></td>
+        </tr>
+        <tr>
+            <td class="qimen-table-header">干支年</td>
+            <td id="wylq_yeargz"></td>
+        </tr>
+        <tr>
+            <td class="qimen-table-header">节气</td>
+            <td id="wylq_jieqi" style="font-size:12px;"></td>
+        </tr>
+        <tr>
+            <td class="qimen-table-header">交运</td>
+            <td id="wylq_boundary_label">大寒</td>
+        </tr>
+        <tr>
+            <td class="qimen-table-header">岁运</td>
+            <td id="wylq_summary"></td>
+        </tr>
+    </table>
+
+    <div class="wylq-tabs" id="wylq_tabs">
+        <span data-tab="fenxi" class="wylq-tab active">运气分析</span>
+        <span data-tab="yun" class="wylq-tab">五运图</span>
+        <span data-tab="qi" class="wylq-tab">六气图</span>
+        <span data-tab="zong" class="wylq-tab">运气总图</span>
+    </div>
+
+    <div id="wylq_analysis" class="wylq-analysis"></div>
+    <div id="wuyunliuqi_pan" class="wylq-pan" style="display:none;"></div>
+
+    <div class="wylq-footer">
+        <div id="wylq_current" class="wylq-current"></div>
+        <div class="wylq-note" id="wylq_note"></div>
+    </div>
+    <div class="qimen-gap"></div>
+</div>
+<script src="js/view_ui/view_wuyunliuqi.js?_=1234567890"></script>

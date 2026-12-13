@@ -385,6 +385,10 @@ function paipan() {
                 }else if( curView.data("view") === "view_qiduweng"){ //戚都翁 12
                     var d = encodeURIComponent(qiduwengView.getQiduwengData().solar.ymdhms);
                     copy2Clipboard("【吉时雨排盘】点击链接查看戚都翁排盘："+window.location.origin+"?s=12&d="+d);
+                }else if( curView.data("view") === "view_wuyunliuqi"){ //五运六气 13
+                    var wd = wuyunliuqiView.getWylqData();
+                    var d = encodeURIComponent(layui.util.toDateString(wd.datetime, "yyyy-MM-dd HH:mm:ss"));
+                    copy2Clipboard("【吉时雨排盘】点击链接查看五运六气排盘："+window.location.origin+"?s=13&d="+d);
                 }else{
                     layer.msg("复制链接失败");
                     return ;
@@ -444,6 +448,12 @@ function paipan() {
     $("#qiduwengBtn").on("click", function () {
         layui.viewmgr.loadView('view_qiduweng', function () {
             qiduwengView.display();
+        });
+    });
+    //首页五运六气排盘按钮
+    $("#wuyunliuqiBtn").on("click", function () {
+        layui.viewmgr.loadView('view_wuyunliuqi', function () {
+            wuyunliuqiView.display();
         });
     });
     //首页奇门遁甲排盘按钮
@@ -745,6 +755,18 @@ function paipan() {
                     content: JSON.stringify(data)
                 }
                 qiduwengView.doOpen(record);
+            });
+        } else if (args["s"] === "13") { //五运六气
+            layui.viewmgr.loadView('view_wuyunliuqi', function () {
+                var aDate = new Date(yy, mm - 1, dd, hh, mi, ss);
+                var record = {
+                    id: null,
+                    desc: "",
+                    content: JSON.stringify({
+                        datetime: layui.util.toDateString(aDate, "yyyy-MM-dd HH:mm:ss")
+                    })
+                };
+                wuyunliuqiView.doOpen(record);
             });
         } else if (args["s"] === "11") { //手机号
             layui.viewmgr.loadView('view_mobile_analysis', function () {

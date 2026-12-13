@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="7" y="8" width="11" height="20" rx="3" stroke="#fff" stroke-width="3.5"/>
-  <rect x="20" y="8" width="11" height="20" rx="3" stroke="#fff" stroke-width="3.5"/>
-  <rect x="33" y="8" width="11" height="20" rx="3" fill="#fff" stroke="#fff" stroke-width="3.5"/>
-  <rect x="46" y="8" width="11" height="20" rx="3" stroke="#fff" stroke-width="3.5"/>
-  <rect x="7" y="36" width="11" height="20" rx="3" stroke="#fff" stroke-width="3.5"/>
-  <rect x="20" y="36" width="11" height="20" rx="3" stroke="#fff" stroke-width="3.5"/>
-  <rect x="33" y="36" width="11" height="20" rx="3" fill="#fff" stroke="#fff" stroke-width="3.5"/>
-  <rect x="46" y="36" width="11" height="20" rx="3" stroke="#fff" stroke-width="3.5"/>
+  <!-- 2x4 circles; day pillar filled -->
+  <circle cx="11" cy="20" r="7" stroke="#fff" stroke-width="3.2"/>
+  <circle cx="25" cy="20" r="7" stroke="#fff" stroke-width="3.2"/>
+  <circle cx="39" cy="20" r="7" fill="#fff"/>
+  <circle cx="53" cy="20" r="7" stroke="#fff" stroke-width="3.2"/>
+  <circle cx="11" cy="44" r="7" stroke="#fff" stroke-width="3.2"/>
+  <circle cx="25" cy="44" r="7" stroke="#fff" stroke-width="3.2"/>
+  <circle cx="39" cy="44" r="7" fill="#fff"/>
+  <circle cx="53" cy="44" r="7" stroke="#fff" stroke-width="3.2"/>
 </svg>
