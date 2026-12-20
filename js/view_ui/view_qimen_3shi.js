@@ -8,6 +8,80 @@
     var qimen3shi_tpl = null;
     var qimen3shiData = null;
 
+    // 太乙十六神：[方位, 神名, 宫数, 行, 列, 是否角位]，角位占 2x2 格
+    var TY16 = [
+        ["巽", "大炅", "九巽", 1, 1, true], ["巳", "大神", "九巳", 1, 3], ["午", "大威", "二午", 1, 4], ["未", "天道", "二未", 1, 5], ["坤", "大武", "七坤", 1, 6, true],
+        ["辰", "太阳", "四辰", 3, 1], ["卯", "高从", "四卯", 4, 1], ["寅", "吕申", "三寅", 5, 1],
+        ["申", "武德", "七申", 3, 7], ["酉", "太簇", "六酉", 4, 7], ["戌", "阴主", "六戌", 5, 7],
+        ["艮", "和德", "三艮", 6, 1, true], ["丑", "阳德", "八丑", 7, 3], ["子", "地主", "八子", 7, 4], ["亥", "大义", "一亥", 7, 5], ["乾", "阴德", "一乾", 6, 6, true]
+    ];
+    // 六壬十二支：[地支, 方向, 行, 列]
+    var LR12 = [
+        ["巳", "top", 2, 3], ["午", "top", 2, 4], ["未", "top", 2, 5],
+        ["辰", "left", 3, 2], ["卯", "left", 4, 2], ["寅", "left", 5, 2],
+        ["申", "right", 3, 6], ["酉", "right", 4, 6], ["戌", "right", 5, 6],
+        ["丑", "bottom", 6, 3], ["子", "bottom", 6, 4], ["亥", "bottom", 6, 5]
+    ];
+    var QM9 = ["巽", "离", "坤", "震", "中", "兑", "艮", "坎", "乾"];
+    // 驿马所在四维宫 -> 外侧对角的格子：[行, 列, 水平对齐, 垂直对齐]
+    var MA_CORNER = { "巽": [2, 2, "end", "end"], "坤": [2, 6, "start", "end"], "艮": [6, 2, "end", "start"], "乾": [6, 6, "start", "start"] };
+    // 普通格超过 3 项、角格超过 6 项改为两列；超出两列容量时折叠为「+N」
+    var CHIP_MAX = 3, CORNER_CHIP_MAX = 6, DENSE_MAX = 8, CORNER_DENSE_MAX = 16;
+
+    function buildLayout(qimenPan, liurenData, taiyiData) {
+        var stars16 = taiyiData.stars16 || {};
+        var ty = TY16.map(function (t) {
+            var corner = !!t[5];
+            var stars = stars16[t[0]] || [];
+            var chipMax = corner ? CORNER_CHIP_MAX : CHIP_MAX;
+            var denseMax = corner ? CORNER_DENSE_MAX : DENSE_MAX;
+            var shown = stars, more = 0;
+            if (stars.length > denseMax) {
+                shown = stars.slice(0, denseMax - 1);
+                more = stars.length - shown.length;
+            }
+            return {
+                name: t[1], gong: t[2], row: t[3], col: t[4], span: corner ? 2 : 1, corner: corner,
+                dense: stars.length > chipMax, stars: stars, shown: shown, more: more
+            };
+        });
+        var lr = LR12.map(function (t) {
+            var zhi = t[0];
+            return {
+                dir: t[1], row: t[2], col: t[3],
+                gan: liurenData.tianganList[zhi], shen: liurenData.guishenList[zhi], jiang: liurenData.yueJiangList[zhi],
+                sha: liurenData._12nianshaList[zhi], gong: liurenData._12gongList[zhi], jianchu: qimenPan.tmdh[zhi].jianChu
+            };
+        });
+        var ma = [];
+        for (var gua in MA_CORNER) {
+            if (qimenPan[gua] && qimenPan[gua].ma) {
+                var m = MA_CORNER[gua];
+                ma.push({ row: m[0], col: m[1], jx: m[2], ay: m[3] });
+            }
+        }
+        return { ty: ty, lr: lr, qm: QM9, ma: ma };
+    }
+
+    // 按容器宽度整体缩放盘面，手机上可再用双指缩放查看细节
+    function fitQimen3shiPan(retry) {
+        var $wrap = $("#qimen3shipaipan .qm3s-wrap");
+        if (!$wrap.length) return;
+        // 表格单元格会被盘面撑宽，先隐藏盘面再量可用宽度
+        $wrap.css("zoom", 1).hide();
+        var avail = $("#qimen3shipaipan").width();
+        $wrap.show();
+        var natural = $wrap.outerWidth();
+        if (!avail || !natural) {
+            // 视图尚未显示时宽度为 0，稍后重试
+            retry = retry || 0;
+            if (retry < 10) setTimeout(function () { fitQimen3shiPan(retry + 1); }, 100);
+            return;
+        }
+        $wrap.css("zoom", Math.min(1, avail / natural));
+    }
+    $(window).on("resize", function () { fitQimen3shiPan(); });
+
     function changeYongShen(dateStr){
         var str = dateStr.replace(/-/g, '/').replace(/[^\d/:\s]/g, '');
         var aDate = new Date(str);
@@ -41,17 +115,22 @@
             qimen: _qimenData.qimenPan,
             da6ren: _6renData.data,
             taiyi: _taiyiData,
+            layout: buildLayout(_qimenData.qimenPan, _6renData.data, _taiyiData),
         }
 
-        $('div.qimen3s-cell-16active').css('opacity', 1);
         layui.laytpl(qimen3shi_tpl).render(tplData, function (html) {
             $("#qimen3shipaipan").html(html);
         });
-        $('div.qimen3s-cell-16active:empty').css('opacity', 0);
+        setTimeout(function () { fitQimen3shiPan(); }, 0);
 
-        // var themeColor = layui.data('profile').theme || "#e54844"; 
-        // var aColor = hexToRgba(themeColor, 0.05);
-        // $(".qimen3s-cell-16shen").css('background-color', aColor);
+        $("#qimen3shipaipan .qm3s-toolbar > span").on("click", function () {
+            $(this).addClass("on").siblings().removeClass("on");
+            $("#qimen3shipaipan .qm3s-wrap").removeClass("focus-ty focus-lr focus-qm")
+                .addClass($(this).data("focus") ? "focus-" + $(this).data("focus") : "");
+        });
+        $("#qimen3shipaipan .qm3s-more").closest(".qm3s-ty").on("click", function () {
+            $(this).toggleClass("open");
+        });
 
         $("#3shi_sym3c").off("click");
         $("#3shi_sym3c").on("click",function(){

@@ -97,79 +97,364 @@
     height: 100%;
     box-sizing: border-box;
 }
-.qimen3s-pan-container-left{
-    display: grid;
-    grid-template-columns: 70px 40px 20px 20px;
-    grid-template-rows: 80px 80px 80px;
-    width: 100%;
-    height: 240px;
+/* 太乙三式盘：外圈太乙十六神，中圈六壬十二支，内盘奇门九宫 */
+.qm3s-wrap{
+    --qm3s-o: 92px;   /* 外圈宽度，两列星将依赖这个宽度 */
+    --qm3s-m: 52px;   /* 中圈宽度 */
+    --qm3s-c: 92px;   /* 奇门宫格边长 */
+    --qm3s-ty-bg: #fbf3df;
+    --qm3s-ty-bd: #e3cf9c;
+    --qm3s-ty-tx: #7a5a1e;
+    --qm3s-lr-bg: #eef3f8;
+    --qm3s-lr-bd: #c9d6e3;
+    --qm3s-sub: #8a8a8a;
+    width: max-content;
+    margin: 10px auto;
+    padding: 6px 8px 8px;
+    background-color: #f6f6f4;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    color: #222;
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: left;
+}
+/* 图层聚焦：单选分段按钮，色块兼作图例 */
+.qm3s-toolbar{
+    display: flex;
+    width: max-content;
+    margin: 0 auto 8px;
+    padding: 2px;
+    background-color: #e6e6e3;
+    border-radius: 8px;
+    color: #555;
+}
+.qm3s-toolbar > span{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 12px;
+    border-radius: 6px;
+    line-height: 18px;
+    cursor: pointer;
+    user-select: none;
+}
+.qm3s-toolbar > span.on{
+    background-color: #fff;
+    color: #222;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+.qm3s-dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
     box-sizing: border-box;
+}
+.qm3s-dot.ty{ background-color: var(--qm3s-ty-bg); border: 1px solid var(--qm3s-ty-bd); }
+.qm3s-dot.lr{ background-color: var(--qm3s-lr-bg); border: 1px solid var(--qm3s-lr-bd); }
+.qm3s-dot.qm{ background-color: #fff; border: 1px solid #555; }
+.qm3s-pan{
+    display: grid;
+    grid-template-columns: var(--qm3s-o) var(--qm3s-m) var(--qm3s-c) var(--qm3s-c) var(--qm3s-c) var(--qm3s-m) var(--qm3s-o);
+    grid-template-rows: var(--qm3s-o) var(--qm3s-m) var(--qm3s-c) var(--qm3s-c) var(--qm3s-c) var(--qm3s-m) var(--qm3s-o);
+    gap: 1px;
+}
 
-}
-.qimen3s-pan-container-right{
-    display: grid;
-    grid-template-columns: 20px 20px 40px 70px;
-    grid-template-rows: 80px 80px 80px;
-    width: 100%;
-    height: 240px;
+/* 太乙外圈 */
+.qm3s-ty{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 4px;
     box-sizing: border-box;
+    background-color: var(--qm3s-ty-bg);
+    border: 1px solid var(--qm3s-ty-bd);
+    border-radius: 6px;
+    font-size: 12px;
 }
-.qimen3s-pan-container-top{
+.qm3s-ty.corner{
+    justify-content: center;
+}
+.qm3s-hd{
+    color: var(--qm3s-ty-tx);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+.qm3s-ty.corner > .qm3s-hd{
+    font-size: 14px;
+}
+.qm3s-hd small{
+    margin-left: 2px;
+    color: #a88a4e;
+    font-size: 12px;
+    font-weight: 400;
+}
+.qm3s-stars{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+.qm3s-star{
+    padding: 0 6px;
+    background-color: #fff;
+    border: 1px solid #ead9ad;
+    border-radius: 10px;
+    line-height: 16px;
+    white-space: nowrap;
+}
+.qm3s-star i{
+    margin-left: 2px;
+    color: var(--qm3s-sub);
+    font-style: normal;
+}
+.qm3s-star sup{
+    margin-left: 1px;
+    color: var(--qm3s-sub);
+    font-size: 9px;
+}
+.qm3s-star.taiyi{
+    background-color: crimson;
+    border-color: crimson;
+    color: #fff;
+}
+.qm3s-star.taiyi i,
+.qm3s-star.taiyi sup{
+    color: #ffe2e2;
+}
+/* 星将较多时去掉胶囊边框，两列排列 */
+.qm3s-ty.dense{
+    justify-content: flex-start;
+    padding-top: 2px;
+}
+.qm3s-ty.dense .qm3s-stars{
     display: grid;
-    grid-template-rows: 70px 40px 20px 20px;
-    grid-template-columns: 80px 80px 80px;
-    width: 240px;
-    height: 100%;
-    box-sizing: border-box;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    column-gap: 4px;
+    row-gap: 1px;
 }
-.qimen3s-pan-container-bottom{
+.qm3s-ty.dense .qm3s-star{
+    padding: 0 1px;
+    background-color: transparent;
+    border: none;
+    border-radius: 3px;
+    font-size: 11.5px;
+    line-height: 14px;
+    letter-spacing: -0.3px;
+}
+.qm3s-ty.dense .qm3s-star i{
+    margin-left: 0;
+}
+.qm3s-ty.dense .qm3s-star.taiyi{
+    background-color: crimson;
+}
+.qm3s-more{
+    color: var(--qm3s-ty-tx);
+    font-size: 11px;
+    line-height: 14px;
+    text-decoration: underline dotted;
+    cursor: pointer;
+}
+.qm3s-pop{
+    display: none;
+    position: absolute;
+    z-index: 9;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 8px;
+    background-color: #fff;
+    border: 1px solid var(--qm3s-ty-bd);
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+.qm3s-ty.open .qm3s-pop{
+    display: flex;
+}
+
+/* 六壬中圈：干、贵神、月将在外侧，年煞、十二宫、建除在内侧 */
+.qm3s-lr{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    box-sizing: border-box;
+    background-color: var(--qm3s-lr-bg);
+    border: 1px solid var(--qm3s-lr-bd);
+    border-radius: 4px;
+    line-height: 16px;
+}
+.qm3s-lr.top{ flex-direction: column; }
+.qm3s-lr.bottom{ flex-direction: column-reverse; }
+.qm3s-lr.left{ flex-direction: row; gap: 5px; }
+.qm3s-lr.right{ flex-direction: row-reverse; gap: 5px; }
+.qm3s-lr.left .qm3s-lr-col,
+.qm3s-lr.right .qm3s-lr-col{
+    writing-mode: vertical-rl;
+    letter-spacing: 1px;
+}
+.qm3s-lr .g{ color: var(--qm3s-sub); }
+.qm3s-lr .s{ color: #2b6cb0; }
+.qm3s-lr .j{ font-weight: 700; }
+.qm3s-lr .sha{ color: #8a5a44; font-size: 12px; }
+.qm3s-lr .gong,
+.qm3s-lr .jc{ color: var(--qm3s-sub); font-size: 12px; }
+
+/* 奇门内盘 */
+.qm3s-qm{
+    grid-area: 3 / 3 / span 3 / span 3;
     display: grid;
-    grid-template-rows: 20px 20px 40px 70px;
-    grid-template-columns: 80px 80px 80px;
-    width: 240px;
-    height: 100%;
-    box-sizing: border-box;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    background-color: #fff;
+    border: 1.5px solid #555;
+    border-radius: 6px;
+    overflow: hidden;
 }
-.qimen3s-pan-container-lt{
+.qm3s-gong{
     display: grid;
-    grid-template-rows: 70px 40px 20px 20px;
-    grid-template-columns: 70px 40px 20px 20px;
-    height: 100%;
-    box-sizing: border-box;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    align-items: center;
+    padding: 2px 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
 }
-.qimen3s-pan-container-rt{
+.qm3s-gong .r{ text-align: right; }
+.qm3s-gong .gray{ color: #aaa; }
+.qm3s-kw{
+    margin-left: 1px;
+    color: #999;
+    font-size: 10px;
+}
+/* 驿马只落四维宫，标在该宫外侧对角 */
+.qm3s-ma{
+    z-index: 2;
+    width: 22px;
+    height: 22px;
+    margin: 4px;
+    border-radius: 50%;
+    background-color: #e33;
+    color: #fff;
+    font-size: 12px;
+    line-height: 22px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.qm3s-ty,
+.qm3s-lr,
+.qm3s-qm,
+.qm3s-ma{
+    transition: opacity 0.2s;
+}
+.qm3s-wrap.focus-ty .qm3s-lr,
+.qm3s-wrap.focus-ty .qm3s-qm,
+.qm3s-wrap.focus-ty .qm3s-ma,
+.qm3s-wrap.focus-lr .qm3s-ty,
+.qm3s-wrap.focus-lr .qm3s-qm,
+.qm3s-wrap.focus-lr .qm3s-ma,
+.qm3s-wrap.focus-qm .qm3s-ty,
+.qm3s-wrap.focus-qm .qm3s-lr{
+    opacity: 0.25;
+}
+
+/* 太乙三式盘下方：用神三传 / 四课三传，点击互相切换 */
+.qm3s-ke-box{
+    position: relative;
     display: grid;
-    grid-template-rows: 70px 40px 20px 20px;
-    grid-template-columns: 20px 20px 40px 70px;
-    height: 100%;
-    box-sizing: border-box;
+    width: max-content;
+    align-items: center;
+    column-gap: 6px;
+    padding: 6px 12px;
+    background-color: #f6f6f4;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    color: #222;
+    font-size: 15px;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
 }
-.qimen3s-pan-container-lb{
-    display: grid;
-    grid-template-rows: 20px 20px 40px 70px;
-    grid-template-columns: 70px 40px 20px 20px;
-    height: 100%;
-    box-sizing: border-box;
+.qm3s-ke-box:active{
+    background-color: #ecece8;
 }
-.qimen3s-pan-container-rb{
-    display: grid;
-    grid-template-rows: 20px 20px 40px 70px;
-    grid-template-columns: 20px 20px 40px 70px;
-    height: 100%;
-    box-sizing: border-box;
+/* 右上角的切换提示 */
+.qm3s-ke-box::after{
+    content: "⇄";
+    position: absolute;
+    top: 1px;
+    right: 4px;
+    color: #bbb;
+    font-size: 10px;
+    line-height: 12px;
 }
-.qimen3s-cell-16shen{
-    border: 1px solid rgb(170, 170, 170);
-    background-color: #e3e3e3;
-    line-height: 17px;
+/* 四课：天将 / 上神 / 下神，一课下神为日干 */
+.qm3s-4ke{
+    grid-template-columns: repeat(4, 22px);
 }
-.qimen3s-cell-16active{
-    margin:5px;
-    border: 1px solid gray;
-    border-radius: 5px;
-    background-color: #f7eecd;
-    line-height: 20px;
+.qm3s-4ke > div:nth-child(-n+4){
+    color: #2b6cb0;
+    font-size: 13px;
 }
+.qm3s-4ke > div:nth-child(n+5){
+    font-weight: 600;
+}
+.qm3s-4ke > div:nth-child(n+5):nth-child(-n+8){
+    border-bottom: 1px solid #d8d8d4;
+}
+.qm3s-4ke > div:nth-child(12){
+    color: #c40000;
+}
+/* 三传：六亲 / 遁干 / 地支 / 天将 */
+.qm3s-3chuan{
+    grid-template-columns: 22px 22px 24px 22px;
+}
+.qm3s-3chuan > div:nth-child(4n+1){
+    color: #8a5a44;
+    font-size: 13px;
+}
+.qm3s-3chuan > div:nth-child(4n+2){
+    color: #8a8a8a;
+    font-size: 13px;
+}
+.qm3s-3chuan > div:nth-child(4n+3){
+    font-weight: 600;
+}
+.qm3s-3chuan > div:nth-child(4n){
+    color: #2b6cb0;
+    font-size: 13px;
+}
+/* 用神三传：干三传 / 支三传 / 时运命，末行为用神 */
+.qm3s-sym3chuan{
+    grid-template-columns: 24px 24px 24px;
+}
+.qm3s-sym3chuan > div:nth-child(3n+1),
+.qm3s-sym3chuan > div:nth-child(3n+2){
+    font-weight: 600;
+}
+.qm3s-sym3chuan > div:nth-child(3n){
+    color: #7a5a1e;
+}
+.qm3s-sym3chuan > div:nth-child(n+10){
+    border-top: 1px solid #d8d8d4;
+}
+.qm3s-sym3chuan > div:nth-child(10),
+.qm3s-sym3chuan > div:nth-child(11){
+    color: #c40000;
+}
+
 .qimen3s-cell-taiyi{
     background-color: crimson;
     color: cornsilk;

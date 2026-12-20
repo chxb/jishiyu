@@ -536,13 +536,14 @@ layui.define(["realsuntime"], function (exports) {
             rgwx = gwxc(GAN.indexOf(this.yongShen.substring(0, 1))+1);
             rgyy = yys(GAN.indexOf(this.yongShen.substring(0, 1))+1);
             var shishenc = createArray('17'), shishenp = createArray('17'), rsl = createArray('17'),
-            lsl = createArray('17');
+            lsl = createArray('17'), xdjn = createArray('17');
             for (var i = 1; i <= 17; i++) {
                 var ss = slxwx(sqsp[i]);
                 rsl[i] = ss.substring(ss.length-1, ss.length);
                 lsl[i] = ss.substring(0, 1);
                 shishenc[i] = shishenl(rsl[i], rgwx, lsl[i], rgyy);
-                shishenp[i] = shishenc[i] + xdj(this.nianZhu[1], this.yueZhu[1], this.riZhu[1], this.shiZhu[1], sqsp[i]);
+                xdjn[i] = xdj(this.nianZhu[1], this.yueZhu[1], this.riZhu[1], this.shiZhu[1], sqsp[i]);
+                shishenp[i] = shishenc[i] + xdjn[i];
             }
             
             var sqxpl = createArray('16'), tysq = createArray('16'), xysq = createArray('16'), 
@@ -621,6 +622,38 @@ layui.define(["realsuntime"], function (exports) {
                 "sgong": sgong,
             }
 
+            // 各星将落宫：方位(十二支或四维卦名) -> [{name, liuqin, num, taiyi}]，按显示顺序排列
+            // 各星将的宫位序号规则不同，以下映射表把序号换算成方位
+            var POS_9  = [null, "子", "艮", "卯", "巽", "午", "坤", "酉", "乾", "戌"];
+            var POS_WF = [null, "乾", "艮", "巽", "坤", "戌"];
+            var POS_XY = [null, "戌", "巳", "丑", "寅", "申", "未", "亥", "辰"];
+            var POS_16 = [null, "申", "酉", "戌", "乾", "亥", "子", "丑", "艮", "寅", "卯", "辰", "巽", "巳", "午", "未", "坤"];
+            var POS_JJ = [null, "午", "未", "申", "酉", "戌", "亥", "子", "丑", "寅", "卯", "辰", "巳"];
+            var POS_MJ = [null, "戌", "亥", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉"];
+            var stars16 = {};
+            var addStar = function (pos, i, name) {
+                if (!pos) return;
+                (stars16[pos] = stars16[pos] || []).push({ name: name, liuqin: shishenc[i], num: xdjn[i], taiyi: i == 1 });
+            };
+            addStar(POS_9[this.tygwzj], 1, "太乙");
+            addStar(POS_16[this.wcg], 4, "文昌");
+            addStar(POS_16[this.shiji], 7, "始击");
+            addStar(POS_9[zjzhuan8(this.zdj)], 8, "主大");
+            addStar(POS_9[zjzhuan8(this.zcj)], 13, "主参");
+            addStar(POS_9[zjzhuan8(this.kzdj)], 9, "客大");
+            addStar(POS_9[zjzhuan8(this.kcj)], 15, "客参");
+            addStar(this.jishen, 11, "计神");
+            addStar(POS_WF[this.wufugw], 6, "五福");
+            addStar(POS_JJ[this.junjigw], 3, "君基");
+            addStar(POS_JJ[this.chenjigw], 5, "臣基");
+            addStar(POS_MJ[this.minji], 10, "民基");
+            addStar(POS_XY[this.xiaoyou], 2, "小游");
+            addStar(this.sishen, 14, "四神");
+            addStar(this.tianyi, 16, "天乙");
+            addStar(this.diyi, 12, "地乙");
+            addStar(this.feifu, 17, "飞符");
+            this.stars16 = stars16;
+
             return this;
         }
         ,
@@ -658,6 +691,7 @@ layui.define(["realsuntime"], function (exports) {
                 "keshuan": this.kzhusuanstr, //客算
                 "tianma": this.tianma, //天马
                 "shen16": this.shen16, //16神
+                "stars16": this.stars16, //16神各方位的星将
 
             };
         },
