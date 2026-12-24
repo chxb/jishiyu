@@ -36,12 +36,35 @@ layui.define(function (exports) {
         "亥": "21:00 - 22:59",
     }
 
+    function festMarqueeHtml(text){
+        return "<span class='yueli-fest-marquee'><span class='yueli-fest-marquee-text'>"+text+"</span></span>";
+    }
+    function festItemHtml(dotClass, title, text){
+        return "<div class='yueli-day-fest-item' title='"+title+"'><span class='"+dotClass+"'> ● </span>"+festMarqueeHtml(text)+"</div>";
+    }
+    function calendarFestHtml(fest, extraClass){
+        extraClass = extraClass ? (" "+extraClass) : "";
+        return '<span class="yueli-day-lunar-fest yueli-fest-marquee'+extraClass+'" title="'+fest+'"><span class="yueli-fest-marquee-text">'+fest+'</span></span>';
+    }
+    function getChangjinFest(solar){
+        var others = solar.getOtherFestivals() || [];
+        for( var i=0;i<others.length;i++ ){
+            if( others[i] === "长津湖战役胜利日" ){
+                return others[i];
+            }
+        }
+        return null;
+    }
+
     var monthlyObj = {
 
         init: function(){
             var that = this;
             that.month = SolarMonth.fromDate(new Date());
             that.render(that.month);
+            $(window).off("resize.yueliFestMarquee").on("resize.yueliFestMarquee", function(){
+                that.applyFestMarquee();
+            });
             
             $('#yueli-btn-prev').on("click", function () {
                 that.month = that.month.next(-1);
@@ -85,14 +108,8 @@ layui.define(function (exports) {
             
             $("#yueli").on("click", function(e){
                 if( !e || !e.target ) return;
-                var dom = null;
-                if( e.target.className.split(" ").indexOf("yueli-day")!=-1 ){
-                    dom = e.target;
-                }else if( e.target.parentNode.className.split(" ").indexOf("yueli-day")!=-1 ){
-                    dom = e.target.parentNode;
-                }else if( e.target.parentNode.parentNode.className.split(" ").indexOf("yueli-day")!=-1 ){
-                    dom = e.target.parentNode.parentNode;
-                }
+                var $day = $(e.target).closest(".yueli-day");
+                var dom = $day.length ? $day.get(0) : null;
                 if( dom ){
                     if( that.last_active_day ){
                         that.last_active_day.removeClass("yueli-day-active");
@@ -318,6 +335,10 @@ layui.define(function (exports) {
             if( !!lunar.getJieQi() ){
                 fest = lunar.getJieQi();
             }
+            var changjinFest = getChangjinFest(nowSolar);
+            if( changjinFest ){
+                fest = changjinFest;
+            }
 
             this.huangliInfo(solar);
 
@@ -347,64 +368,77 @@ layui.define(function (exports) {
             }
             var f = "";
             var fests = [];
+            fests = nowSolar.getOtherFestivals();
+            fests&&fests.forEach(function(e){
+                if( e === "长津湖战役胜利日" ){
+                    f += festItemHtml("yueli-day-fest-item-holiday", e, e);
+                }
+            });
             fests = lunar.getJieQi();
             if( fests ) {
-                f += "<div class='yueli-day-fest-item' title='"+fests+"'>"+"<span class='yueli-day-fest-item-holiday'> ● "+"</span>"+fests+"</div>";
+                f += festItemHtml("yueli-day-fest-item-holiday", fests, fests);
             };
             fests = lunar.getFestivals();
             fests&&fests.forEach(function(e){
-                f += "<div class='yueli-day-fest-item' title='"+e+"'>"+"<span class='yueli-day-fest-item-holiday'> ● "+"</span>"+e+"</div>";
+                f += festItemHtml("yueli-day-fest-item-holiday", e, e);
             });
             fests = nowSolar.getFestivals();
             fests&&fests.forEach(function(e){
-                f += "<div class='yueli-day-fest-item' title='"+e+"'>"+"<span class='yueli-day-fest-item-holiday'> ● "+"</span>"+e+"</div>";
+                f += festItemHtml("yueli-day-fest-item-holiday", e, e);
+            });
+            fests = nowSolar.getOtherFestivals();
+            fests&&fests.forEach(function(e){
+                if( e !== "长津湖战役胜利日" ){
+                    f += festItemHtml("yueli-day-fest-item-holiday", e, e);
+                }
             });
             fests = lunar.getFoto().getFestivals();
             fests&&fests.forEach(function(e){
-                f += "<div class='yueli-day-fest-item' title='(佛)"+e+"'>"+"<span class='yueli-day-fest-item-feastday'> ● "+"</span>(佛)"+e+"</div>";
+                f += festItemHtml("yueli-day-fest-item-feastday", "(佛)"+e, "(佛)"+e);
             });
             if(lunar.getFoto().isDayZhaiTen()){
-                f += "<div class='yueli-day-fest-item' title='(佛)十斋日'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(佛)十斋日</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(佛)十斋日", "(佛)十斋日");
             }
             if(lunar.getFoto().isDayZhaiSix()){
-                f += "<div class='yueli-day-fest-item' title='(佛)六斋日'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(佛)六斋日</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(佛)六斋日", "(佛)六斋日");
             }
             if(lunar.getFoto().isDayZhaiGuanYin()){
-                f += "<div class='yueli-day-fest-item' title='(佛)观音斋'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(佛)观音斋</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(佛)观音斋", "(佛)观音斋");
             }
             if(lunar.getFoto().isDayZhaiShuoWang()){
-                f += "<div class='yueli-day-fest-item' title='(佛)朔望斋'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(佛)朔望斋</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(佛)朔望斋", "(佛)朔望斋");
             }
             fests = lunar.getTao().getFestivals();
             fests&&fests.forEach(function(e){
-                f += "<div class='yueli-day-fest-item' title='(道)"+e+"'>"+"<span class='yueli-day-fest-item-feastday'> ● "+"</span>(道)"+e+"</div>";
+                f += festItemHtml("yueli-day-fest-item-feastday", "(道)"+e, "(道)"+e);
             });
             if(lunar.getTao().isDaySanHui()){
-                f += "<div class='yueli-day-fest-item' title='(道)三会日'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(道)三会日</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(道)三会日", "(道)三会日");
             }
             if(lunar.getTao().isDaySanYuan()){
-                f += "<div class='yueli-day-fest-item' title='(道)三元日'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(道)三元日</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(道)三元日", "(道)三元日");
             }
             if(lunar.getTao().isDayBaJie()){
-                f += "<div class='yueli-day-fest-item' title='(道)八节日'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(道)八节日</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(道)八节日", "(道)八节日");
             }
             if(lunar.getTao().isDayWuLa()){
-                f += "<div class='yueli-day-fest-item' title='(道)五腊日'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(道)五腊日</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(道)五腊日", "(道)五腊日");
             }
             if(lunar.getTao().isDayBaHui()){
-                f += "<div class='yueli-day-fest-item' title='(道)八会日'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(道)八会日</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(道)八会日", "(道)八会日");
             }
             if(lunar.getTao().isDayMingWu()){
-                f += "<div class='yueli-day-fest-item' title='(道)明戊日'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(道)明戊日</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(道)明戊日", "(道)明戊日");
             }
             if(lunar.getTao().isDayAnWu()){
-                f += "<div class='yueli-day-fest-item' title='(道)暗戊日'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(道)暗戊日</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(道)暗戊日", "(道)暗戊日");
             }
             if(lunar.getTao().isDayTianShe()){
-                f += "<div class='yueli-day-fest-item' title='(道)天赦日'>"+"<span class='yueli-day-fest-item-fastday'> ● "+"</span>(道)天赦日</div>";
+                f += festItemHtml("yueli-day-fest-item-fastday", "(道)天赦日", "(道)天赦日");
             }
 
             $("#yueli-day-fest-list").html(f);
+            this.applyFestMarquee();
         }
         ,
         render: function(mm){
@@ -451,13 +485,16 @@ layui.define(function (exports) {
                 if( !!dl.getJieQi() ){
                     fest = dl.getJieQi();
                 }
-                if( fest && fest.length>4 ) fest = fest.substring(0,4);
+                var changjinFest = getChangjinFest(d);
+                if( changjinFest ){
+                    fest = changjinFest;
+                }
                 var dfDay = !!fest?fest:(1 == dl.getDay()?dl.getMonthInChinese()+"月":dl.getDayInChinese());
                 if( d.getMonth()==currentMonth ){
                     s += '<div class="yueli-day '+((d.getWeek()==0||d.getWeek()==6)?"yueli-day-weekend":"")+'" y="'+d.getYear()+'" m="'+d.getMonth()+'" d="'+d.getDay()+'">';
                     s += d.getDay();
                     if( fest ){
-                        s += '<span class="yueli-day-lunar-fest">' + dfDay + '</span>';
+                        s += calendarFestHtml(fest);
                     }else{
                         s += '<span class="yueli-day-lunar">' + dfDay + '</span>';
                     }
@@ -468,7 +505,7 @@ layui.define(function (exports) {
                     s += '<div class="yueli-day yueli-day-notcurrent '+((d.getWeek()==0||d.getWeek()==6)?"yueli-day-weekend":"")+'" y="'+d.getYear()+'" m="'+d.getMonth()+'" d="'+d.getDay()+'">';
                     s += d.getDay();
                     if( fest ){
-                        s += '<span class="yueli-day-lunar-fest yueli-day-notcurrent">' + dfDay + '</span>';
+                        s += calendarFestHtml(fest, "yueli-day-notcurrent");
                     }else{
                         s += '<span class="yueli-day-lunar yueli-day-notcurrent">' + dfDay + '</span>';
                     }
@@ -490,7 +527,41 @@ layui.define(function (exports) {
                     this.dayInfo(todaySolar);
                 }
             }
+            this.applyFestMarquee();
 
+        }
+        ,
+        applyFestMarquee: function(){
+            var run = function(){
+                var nodes = document.querySelectorAll(".yueli-fest-marquee");
+                for( var i=0;i<nodes.length;i++ ){
+                    var wrap = nodes[i];
+                    var text = wrap.querySelector(".yueli-fest-marquee-text");
+                    if( !text ){ continue; }
+                    wrap.classList.remove("is-scrolling");
+                    wrap.style.removeProperty("--yueli-fest-overflow");
+                    wrap.style.removeProperty("--yueli-fest-duration");
+                    text.style.transform = "";
+                }
+                var activeNodes = document.querySelectorAll(".yueli-day-active .yueli-fest-marquee, #yueli-day-fest-list .yueli-fest-marquee");
+                for( var j=0;j<activeNodes.length;j++ ){
+                    var activeWrap = activeNodes[j];
+                    var activeText = activeWrap.querySelector(".yueli-fest-marquee-text");
+                    if( !activeText ){ continue; }
+                    var overflow = activeText.scrollWidth - activeWrap.clientWidth;
+                    if( overflow > 1 ){
+                        activeWrap.style.setProperty("--yueli-fest-overflow", overflow + "px");
+                        var duration = Math.max(4, Math.min(12, overflow / 18 + 3));
+                        activeWrap.style.setProperty("--yueli-fest-duration", duration + "s");
+                        activeWrap.classList.add("is-scrolling");
+                    }
+                }
+            };
+            if( window.requestAnimationFrame ){
+                requestAnimationFrame(run);
+            }else{
+                setTimeout(run, 0);
+            }
         }
 
     };

@@ -16,8 +16,11 @@
             $(".app-navbar-icon-calendar").addClass("app-navbar-icon-calendar-selected");
             layui.viewmgr.resetViews();
             layui.viewmgr.showView('view_wannianli')
-            if( inited ){ return; }
             layui.use(['monthly'], function () {
+                if( inited ){
+                    layui.monthly.applyFestMarquee();
+                    return;
+                }
                 layui.monthly.init();
                 inited = true;
             });

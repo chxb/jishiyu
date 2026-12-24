@@ -391,6 +391,32 @@
     font-weight: normal;
     color: #1a73e8;
     display: block;
+    overflow: hidden;
+}
+
+.yueli-fest-marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 100%;
+}
+.yueli-fest-marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+}
+.yueli-day-lunar-fest.yueli-fest-marquee.is-scrolling {
+    text-align: left;
+}
+.yueli-fest-marquee.is-scrolling .yueli-fest-marquee-text {
+    animation: yueliFestMarquee var(--yueli-fest-duration, 6s) ease-in-out infinite alternate;
+}
+@keyframes yueliFestMarquee {
+    0%, 18% { transform: translateX(0); }
+    82%, 100% { transform: translateX(calc(-1 * var(--yueli-fest-overflow, 0px))); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .yueli-fest-marquee.is-scrolling .yueli-fest-marquee-text {
+        animation: none;
+    }
 }
 
 .yueli-day-fest {
@@ -592,9 +618,13 @@
     padding: 5px;
     padding-left: 20px;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
     word-break: keep-all;
+}
+.yueli-day-fest-item .yueli-fest-marquee {
+    display: inline-block;
+    max-width: calc(100% - 1.7em);
+    vertical-align: top;
 }
 .yueli-day-fest-item-holiday{
     color:#1a73e8;
