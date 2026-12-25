@@ -31,50 +31,113 @@
             <td id="yizhangjing_day" class="qimen-4zhu"></td>
             <td id="yizhangjing_hour" class="qimen-4zhu"></td>
         </tr>
-        <tr style="height:125px;">
+        <tr>
             <td colspan="5">
-                <div id="yizhangjingpaipan" style="display: flex !important;justify-content: space-around;margin: 0 10px 0 10px;padding:20px 0 20px 0">
-                
+                <div id="yizhangjingpaipan" class="yizhangjing-pan">
                     <div class="yizhangjing-grid">
-
-                        <div data-name="巳" class="yizhangjing-grid-cell"><div style="">巳</div><div style="color:#c0392b">天文</div><div style="color:#16a085">仙道</div></div>
-                        <div data-name="午" class="yizhangjing-grid-cell"><div style="">午</div><div style="color:#c0392b">天福</div><div style="color:#16a085">佛道</div></div>
-                        <div data-name="未" class="yizhangjing-grid-cell"><div style="">未</div><div style="color:#c0392b">天驿</div><div style="color:#16a085">鬼道</div></div>
-                        <div data-name="申" class="yizhangjing-grid-cell"><div style="">申</div><div style="color:#c0392b">天孤</div><div style="color:#16a085">人道</div></div>
-
-                        <div data-name="辰"  class="yizhangjing-grid-cell"><div style="">辰</div><div style="color:#c0392b">天奸</div><div style="color:#16a085">修罗道</div></div>
-                        <div class="yizhangjing-grid-cell yizhangjing-grid-center">
-                            <div></div><div></div><div></div><div></div>
-                            <div>年宫</div>
-                            <div>月宫</div>
-                            <div>日宫</div>
-                            <div>时宫</div>
-                            <div id="niangong_zhi" style="font-weight: bold;font-size: 16px;"></div>
-                            <div id="yuegong_zhi" style="font-weight: bold;font-size: 16px;"></div>
-                            <div id="rigong_zhi" style="font-weight: bold;font-size: 16px;"></div>
-                            <div id="shigong_zhi" style="font-weight: bold;font-size: 16px;"></div>
-                            <div id="niangong_shensha"></div>
-                            <div id="yuegong_shensha"></div>
-                            <div id="rigong_shensha"></div>
-                            <div id="shigong_shensha"></div>
-                            <div id="niangong_liudao"></div>
-                            <div id="yuegong_liudao"></div>
-                            <div id="rigong_liudao"></div>
-                            <div id="shigong_liudao"></div>
-                            <div></div><div></div><div></div><div></div>
+                        <div data-name="巳" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">巳</div>
+                            <div class="yzj-shensha">天文</div>
+                            <div class="yzj-liudao">仙道</div>
+                            <div class="yzj-marks"></div>
                         </div>
-                        <div data-name="酉" class="yizhangjing-grid-cell"><div style="">酉</div><div style="color:#c0392b">天刃</div><div style="color:#16a085">畜生道</div></div>
+                        <div data-name="午" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">午</div>
+                            <div class="yzj-shensha">天福</div>
+                            <div class="yzj-liudao">佛道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
+                        <div data-name="未" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">未</div>
+                            <div class="yzj-shensha">天驿</div>
+                            <div class="yzj-liudao">鬼道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
+                        <div data-name="申" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">申</div>
+                            <div class="yzj-shensha">天孤</div>
+                            <div class="yzj-liudao">人道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
 
-                        <div data-name="卯" class="yizhangjing-grid-cell"><div style="">卯</div><div style="color:#c0392b">天破</div><div style="color:#16a085">畜生道</div></div>
-                        <div data-name="戌" class="yizhangjing-grid-cell"><div style="">戌</div><div style="color:#c0392b">天艺</div><div style="color:#16a085">修罗道</div></div>
+                        <div data-name="辰" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">辰</div>
+                            <div class="yzj-shensha">天奸</div>
+                            <div class="yzj-liudao">修罗道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
+                        <div class="yizhangjing-grid-center">
+                            <div class="yzj-center-item">
+                                <div class="yzj-center-label">年宫</div>
+                                <div class="yzj-center-zhi" id="niangong_zhi"></div>
+                                <div class="yzj-center-shensha" id="niangong_shensha"></div>
+                                <div class="yzj-center-liudao" id="niangong_liudao"></div>
+                            </div>
+                            <div class="yzj-center-item">
+                                <div class="yzj-center-label">月宫</div>
+                                <div class="yzj-center-zhi" id="yuegong_zhi"></div>
+                                <div class="yzj-center-shensha" id="yuegong_shensha"></div>
+                                <div class="yzj-center-liudao" id="yuegong_liudao"></div>
+                            </div>
+                            <div class="yzj-center-item">
+                                <div class="yzj-center-label">日宫</div>
+                                <div class="yzj-center-zhi" id="rigong_zhi"></div>
+                                <div class="yzj-center-shensha" id="rigong_shensha"></div>
+                                <div class="yzj-center-liudao" id="rigong_liudao"></div>
+                            </div>
+                            <div class="yzj-center-item">
+                                <div class="yzj-center-label">时宫</div>
+                                <div class="yzj-center-zhi" id="shigong_zhi"></div>
+                                <div class="yzj-center-shensha" id="shigong_shensha"></div>
+                                <div class="yzj-center-liudao" id="shigong_liudao"></div>
+                            </div>
+                        </div>
+                        <div data-name="酉" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">酉</div>
+                            <div class="yzj-shensha">天刃</div>
+                            <div class="yzj-liudao">畜生道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
 
-                        <div data-name="寅" class="yizhangjing-grid-cell"><div style="">寅</div><div style="color:#c0392b">天权</div><div style="color:#16a085">人道</div></div>
-                        <div data-name="丑" class="yizhangjing-grid-cell"><div style="">丑</div><div style="color:#c0392b">天厄</div><div style="color:#16a085">鬼道</div></div>
-                        <div data-name="子" class="yizhangjing-grid-cell"><div style="">子</div><div style="color:#c0392b">天贵</div><div style="color:#16a085">佛道</div></div>
-                        <div data-name="亥" class="yizhangjing-grid-cell"><div style="">亥</div><div style="color:#c0392b">天寿</div><div style="color:#16a085">仙道</div></div>
+                        <div data-name="卯" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">卯</div>
+                            <div class="yzj-shensha">天破</div>
+                            <div class="yzj-liudao">畜生道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
+                        <div data-name="戌" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">戌</div>
+                            <div class="yzj-shensha">天艺</div>
+                            <div class="yzj-liudao">修罗道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
 
+                        <div data-name="寅" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">寅</div>
+                            <div class="yzj-shensha">天权</div>
+                            <div class="yzj-liudao">人道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
+                        <div data-name="丑" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">丑</div>
+                            <div class="yzj-shensha">天厄</div>
+                            <div class="yzj-liudao">鬼道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
+                        <div data-name="子" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">子</div>
+                            <div class="yzj-shensha">天贵</div>
+                            <div class="yzj-liudao">佛道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
+                        <div data-name="亥" class="yizhangjing-grid-cell">
+                            <div class="yzj-zhi">亥</div>
+                            <div class="yzj-shensha">天寿</div>
+                            <div class="yzj-liudao">仙道</div>
+                            <div class="yzj-marks"></div>
+                        </div>
                     </div>
-                
+                    <div class="yizhangjing-pan-foot">点击宫位查看解释</div>
                 </div>
             </td>
         </tr>

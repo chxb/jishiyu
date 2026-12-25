@@ -29,22 +29,22 @@
         $("#nianGong_info_zhi").text(yizhangjingData.data["year"]["zhi"]);
         $("#nianGong_info_shensha").text(yizhangjingData.data["year"]["shensha"]);
         $("#nianGong_info_liudao").text(yizhangjingData.data["year"]["liudao"]);
-        $("#nianGong_info_gong").html(yizhangjingData.data["year"]["shensha_info"]);
+        $("#nianGong_info_gong").html(yizhangjingData.data["year"]["gong_info"]);
         
         $("#moonGong_info_zhi").text(yizhangjingData.data["month"]["zhi"]);
         $("#moonGong_info_shensha").text(yizhangjingData.data["month"]["shensha"]);
         $("#moonGong_info_liudao").text(yizhangjingData.data["month"]["liudao"]);
-        $("#moonGong_info_gong").html(yizhangjingData.data["month"]["shensha_info"]);
+        $("#moonGong_info_gong").html(yizhangjingData.data["month"]["gong_info"]);
         
         $("#riGong_info_zhi").text(yizhangjingData.data["day"]["zhi"]);
         $("#riGong_info_shensha").text(yizhangjingData.data["day"]["shensha"]);
         $("#riGong_info_liudao").text(yizhangjingData.data["day"]["liudao"]);
-        $("#riGong_info_gong").html(yizhangjingData.data["day"]["shensha_info"]);
+        $("#riGong_info_gong").html(yizhangjingData.data["day"]["gong_info"]);
         
         $("#shiGong_info_zhi").text(yizhangjingData.data["hour"]["zhi"]);
         $("#shiGong_info_shensha").text(yizhangjingData.data["hour"]["shensha"]);
         $("#shiGong_info_liudao").text(yizhangjingData.data["hour"]["liudao"]);
-        $("#shiGong_info_gong").html(yizhangjingData.data["hour"]["shensha_info"]);
+        $("#shiGong_info_gong").html(yizhangjingData.data["hour"]["gong_info"]);
 
         $("#niangong_zhi").html(yizhangjingData.data["year"]["zhi"]);
         $("#yuegong_zhi").html(yizhangjingData.data["month"]["zhi"]);
@@ -56,11 +56,90 @@
         $("#rigong_shensha").html(yizhangjingData.data["day"]["shensha"]);
         $("#shigong_shensha").html(yizhangjingData.data["hour"]["shensha"]);
 
-        $("#niangong_liudao").html(yizhangjingData.data["year"]["liudao"].substring(0,2));
-        $("#yuegong_liudao").html(yizhangjingData.data["month"]["liudao"].substring(0,2));
-        $("#rigong_liudao").html(yizhangjingData.data["day"]["liudao"].substring(0,2));
-        $("#shigong_liudao").html(yizhangjingData.data["hour"]["liudao"].substring(0,2));
+        $("#niangong_liudao").html(yizhangjingData.data["year"]["liudao"]);
+        $("#yuegong_liudao").html(yizhangjingData.data["month"]["liudao"]);
+        $("#rigong_liudao").html(yizhangjingData.data["day"]["liudao"]);
+        $("#shigong_liudao").html(yizhangjingData.data["hour"]["liudao"]);
 
+        renderGongMarks(yizhangjingData.data);
+    }
+
+    function renderGongMarks(data) {
+        $(".yizhangjing-grid-cell .yzj-marks").empty();
+        [
+            [data["year"]["zhi"], "年"],
+            [data["month"]["zhi"], "月"],
+            [data["day"]["zhi"], "日"],
+            [data["hour"]["zhi"], "时"]
+        ].forEach(function (item) {
+            $('.yizhangjing-grid-cell[data-name="' + item[0] + '"] .yzj-marks')
+                .append('<i class="yzj-mark">' + item[1] + '</i>');
+        });
+    }
+
+    function bindYizhangjingClicks() {
+        $(".yizhangjing-info-shensha").off("click");
+        $(".yizhangjing-info-shensha").on("click", function (e) {
+            var othis = $(this);
+            var shensha = othis.text();
+            if( !shensha ) return;
+            layer.open({
+                type: 1,
+                title: "神煞信息",
+                closeBtn: 1,
+                shadeClose: true,
+                anim: 2,
+                area: ["var(--max-page-width)", "360px"],
+                isOutAnim: false,
+                offset: 'b',
+                skin: 'popup-tip-box',
+                shade: [0.01, '#000'],
+                content: '<div class="popup-tip-content">' + layui.yizhangjing.getShenshaInfo(shensha)  + '</div>'
+            });
+        })
+
+        $(".yizhangjing-info-liudao").off("click");
+        $(".yizhangjing-info-liudao").on("click", function (e) {
+            var othis = $(this);
+            var liudao = othis.text();
+            if( !liudao ) return;
+            layer.open({
+                type: 1,
+                title: "六道信息",
+                closeBtn: 1,
+                shadeClose: true,
+                anim: 2,
+                area: ["var(--max-page-width)", "360px"],
+                isOutAnim: false,
+                offset: 'b',
+                skin: 'popup-tip-box',
+                shade: [0.01, '#000'],
+                content: '<div class="popup-tip-content">' + layui.yizhangjing.getLiudaoInfo(liudao)  + '</div>'
+            });
+        })
+
+        $(".yizhangjing-grid-cell").off("click");
+        $(".yizhangjing-grid-cell").on("click", function (e) {
+            var othis = $(this);
+            var gongName = othis.data("name");
+            if( !gongName ) {
+                gongName = $($(this)[0].parentNode).data("name");
+            }
+            if( !gongName ) return;
+            layer.open({
+                type: 1,
+                title: "宫位信息",
+                closeBtn: 1,
+                shadeClose: true,
+                anim: 2,
+                area: ["var(--max-page-width)", "360px"],
+                isOutAnim: false,
+                offset: 'b',
+                skin: 'popup-tip-box',
+                shade: [0.01, '#000'],
+                content: '<div class="popup-tip-content">' + layui.yizhangjing.getGongInfo(gongName)  + '</div>'
+            });
+        })
     }
 
     function doYizhangjing() {
@@ -135,69 +214,7 @@
         })
 
 
-        $(".yizhangjing-info-shensha").off("click");
-        $(".yizhangjing-info-shensha").on("click", function (e) {
-            var othis = $(this);
-            var shensha = othis.text();
-            if( !shensha ) return;
-            layer.open({
-                type: 1,
-                title: "神煞信息",
-                closeBtn: 1,
-                shadeClose: true,
-                anim: 2,
-                area: ["var(--max-page-width)", "360px"],
-                isOutAnim: false,
-                offset: 'b',
-                skin: 'popup-tip-box',
-                shade: [0.01, '#000'],
-                content: '<div class="popup-tip-content">' + layui.yizhangjing.getShenshaInfo(shensha)  + '</div>'
-            });
-        })
-
-        $(".yizhangjing-info-liudao").off("click");
-        $(".yizhangjing-info-liudao").on("click", function (e) {
-            var othis = $(this);
-            var liudao = othis.text();
-            if( !liudao ) return;
-            layer.open({
-                type: 1,
-                title: "六道信息",
-                closeBtn: 1,
-                shadeClose: true,
-                anim: 2,
-                area: ["var(--max-page-width)", "360px"],
-                isOutAnim: false,
-                offset: 'b',
-                skin: 'popup-tip-box',
-                shade: [0.01, '#000'],
-                content: '<div class="popup-tip-content">' + layui.yizhangjing.getLiudaoInfo(liudao)  + '</div>'
-            });
-        })
-
-        $(".yizhangjing-grid-cell").off("click");
-        $(".yizhangjing-grid-cell").on("click", function (e) {
-            var othis = $(this);
-            var gongName = othis.data("name");
-            if( !gongName ) {
-                gongName = $($(this)[0].parentNode).data("name");
-            }
-            if( !gongName ) return;
-            layer.open({
-                type: 1,
-                title: "宫位信息",
-                closeBtn: 1,
-                shadeClose: true,
-                anim: 2,
-                area: ["var(--max-page-width)", "360px"],
-                isOutAnim: false,
-                offset: 'b',
-                skin: 'popup-tip-box',
-                shade: [0.01, '#000'],
-                content: '<div class="popup-tip-content">' + layui.yizhangjing.getGongInfo(gongName)  + '</div>'
-            });
-        })
-
+        bindYizhangjingClicks();
 
         $("#popup-yizhangjing-confirm").on("click", function () {
             var data ={
@@ -218,6 +235,7 @@
             params.datetime = new Date(params.datetime);
             yizhangjingData = layui.yizhangjing.paipan(params);
             yizhangjing = layui.yizhangjing;
+            bindYizhangjingClicks();
             showYizhangjingPan(yizhangjingData);
             layui.viewmgr.showView('view_yizhangjing');
 
