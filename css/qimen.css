@@ -520,46 +520,131 @@
     visibility:hidden;
     text-align: right;
 }
+.x6ren-card {
+    width: calc(100% - 24px);
+    max-width: 360px;
+    margin: 12px auto 10px;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    box-sizing: border-box;
+}
 .x6ren-6gong-grid {
     display: grid;
-    grid-template-rows: 100px 100px;
-    grid-template-columns: 100px 100px 100px;
-    width: 300px;
-    height: 200px;
-    margin: auto;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
     box-sizing: border-box;
-    text-align: left;
-    background-color: #FFFFFF;
+    background-color: #fff;
 }
 .x6ren-6gong-grid-cell {
-    display: grid;
-    grid-template-columns: 50% 50%;
-    grid-template-rows: 30.66% 30.66% 30.66% 8%;
-    border: 1px solid black;
-    margin-left: -1px;
-    margin-top: -1px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 112px;
+    padding: 8px 8px 7px;
+    border-right: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    box-sizing: border-box;
+    cursor: pointer;
+    user-select: none;
 }
-.x6ren-6gong-grid-cell > div{
-    padding: 3px;
+.x6ren-6gong-grid-cell:nth-child(3n) {
+    border-right: none;
 }
-.x6ren-6gong-grid-cell-wuxing {
-    grid-column: span 2;
+.x6ren-6gong-grid-cell:nth-child(n+4) {
+    border-bottom: none;
+}
+.x6ren-6gong-grid-cell:active {
+    background: #fafafa;
+}
+.x6ren-cell-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
+    line-height: 1.25;
+}
+.x6ren-cell-shen {
+    font-size: 12px;
+    color: #888;
+}
+.x6ren-cell-xing {
+    font-size: 12px;
+    font-weight: 600;
+}
+.x6ren-cell-zhi {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.x6ren-cell-liuqin {
+    font-size: 12px;
+    color: #666;
+}
+.x6ren-cell-liuqin.is-self {
+    color: #444;
+    font-weight: 600;
+}
+.x6ren-cell-name {
+    margin: 2px 0 1px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
     text-align: center;
-    color: white;
-    padding: 0px !important;
+    letter-spacing: 1px;
 }
-.x6ren-6gong-grid-cell-name{
-    border-color: var(--theme-color);
-    border-width: 1px;
-    border-radius: 5px;
-    border-style: solid;
-    padding: 1px 5px;
-    font-weight: bold;
+.x6ren-cell-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 16px;
+    margin-top: auto;
+}
+.x6ren-cell-wuxing {
+    font-size: 11px;
+    color: #bbb;
+}
+.x6ren-cell-marks {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2px;
+}
+.x6ren-mark {
+    display: inline-block;
+    min-width: 16px;
+    padding: 0 3px;
+    border-radius: 8px;
+    background: #f8eceb;
     color: var(--theme-color);
+    font-size: 11px;
+    font-style: normal;
+    line-height: 16px;
+    text-align: center;
 }
-.x6ren-6gong-grid-cell-marks{
-    text-align: right;
+.x6ren-card-foot {
+    text-align: center;
+    font-size: 12px;
     color: #999;
+    padding: 8px 12px 10px;
+    border-top: 1px solid #eee;
+}
+@media (max-width: 340px) {
+    .x6ren-card {
+        width: calc(100% - 16px);
+    }
+    .x6ren-6gong-grid-cell {
+        min-height: 104px;
+        padding: 7px 6px 6px;
+    }
+    .x6ren-cell-name {
+        font-size: 18px;
+        letter-spacing: 0;
+    }
+    .x6ren-cell-zhi {
+        font-size: 15px;
+    }
 }
 .qiduweng-card {
     width: 200px;

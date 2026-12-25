@@ -13,10 +13,10 @@
 :root {
     --theme-color: #d12824;
     --max-page-width: 100%;
-    --jin: #ffa500;
-    --shui: #0074e4;
-    --mu: #00a879;
-    --huo: #ed4d49;
+    --jin: #d09a10;
+    --shui: #0c76d8;
+    --mu: #0fa91e;
+    --huo: #e04541;
     --tu: #a64b00;
     --html-bg-color: #8a8a8a;
     --app-body-bg-color: #ededed;
@@ -1456,6 +1456,7 @@ background-image: url(../images/params.png);
 
 .wxjin_bg {
     background-color: var(--jin);
+    color: #3d2e00;
 }
 
 .wxshui_bg {
