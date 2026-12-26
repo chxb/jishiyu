@@ -1456,7 +1456,6 @@ background-image: url(../images/params.png);
 
 .wxjin_bg {
     background-color: var(--jin);
-    color: #3d2e00;
 }
 
 .wxshui_bg {
@@ -1783,6 +1782,7 @@ td {
 
 .dayun-grid{
     display: table;
+    table-layout: fixed;
     width: 100%;
     height: 100%;
     color: #000000;
@@ -1794,6 +1794,7 @@ td {
 }
 .dayun-grid-cell{
     display: table-cell;
+    box-sizing: border-box;
     width: 9.09%;
     font-size: 13px !important;
     word-break: keep-all;
@@ -1811,6 +1812,7 @@ td {
 
 .liunian-grid{
     display: table;
+    table-layout: fixed;
     width: 100%;
     height: 100%;
     color: #000000
@@ -1822,6 +1824,7 @@ td {
 }
 .liunian-grid-cell{
     display: table-cell;
+    box-sizing: border-box;
     width: 9.09%;
     font-size: 13px !important;
     /* font-weight: bold; */
@@ -1840,6 +1843,7 @@ td {
 
 .liunian2-grid{
     display: table;
+    table-layout: fixed;
     width: 100%;
     height: 100%;
     color: #000000
@@ -1851,6 +1855,7 @@ td {
 }
 .liunian2-grid-cell{
     display: table-cell;
+    box-sizing: border-box;
     width: 10%;
     font-size: 13px !important;
     word-break: keep-all;

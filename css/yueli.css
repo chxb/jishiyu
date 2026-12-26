@@ -66,50 +66,113 @@
     }
 }
 
-.huangli-date {
+.huangli-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    box-sizing: border-box;
+    padding: 0 4px;
+}
+.huangli-bar .yueli-btn-prev,
+.huangli-bar .yueli-btn-next {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+}
+#huangli-ymdw {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.huangli-hero {
+    position: relative;
     margin-top: 40px;
-    padding-top: 10px;
+    padding: 14px 10px 10px;
+    background: linear-gradient(180deg, #fffaf3 0%, #f6f1e8 100%);
+    overflow: hidden;
+}
+.huangli-date {
+    padding-top: 4px;
     width: 100%;
-    height: 60px;
     font-size: 40px;
     font-weight: bold;
     color: var(--theme-color);
     text-align: center;
-    line-height: 60px;
+    line-height: 48px;
+    letter-spacing: 2px;
+}
+.huangli-bazi{
+    padding: 4px 8px 0;
+    width: 100%;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 24px;
+}
+.huangli-solar {
+    padding: 2px 8px 10px;
+    text-align: center;
+    font-size: 13px;
+    color: #8a7a68;
+    line-height: 20px;
 }
 .huangli-day-yiji {
     display: table;
-    padding: 5px;
+    margin: 0;
+    padding: 8px 6px;
     box-sizing: border-box;
     width: 100%;
-    height: 64px;
+    min-height: 64px;
     background: #fff;
     color: #000;
-    border-top-width: 1px;
-    border-top-color: #fafafa;
-    border-top-style: solid;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgb(90 60 30 / 8%);
+}
+.huangli-day-yiji .yueli-yiji-item {
+    display: inline-block;
+    margin: 2px 3px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: 20px;
+    white-space: nowrap;
+}
+.huangli-day-yiji .yueli-day-yiji-yi-txt .yueli-yiji-item {
+    background: #e8f6ea;
+    color: #1d6b2c;
+}
+.huangli-day-yiji .yueli-day-yiji-ji-txt .yueli-yiji-item {
+    background: #fdeeee;
+    color: #b42318;
+}
+.huangli-day-yiji .yueli-yiji-item + .yueli-yiji-item::before {
+    content: none;
 }
 .huangli-jieqi {
     position: absolute;
     font-size: 80px;
     font-weight: bold;
     color: var(--theme-color);
-    opacity: .1;
-    top: 65px;
-    right: 20%;
-    left: 20%;
+    opacity: .08;
+    top: 18px;
+    right: 12%;
+    left: 12%;
     text-align: center;
     pointer-events: none;
 }
-.huangli-bazi{
-    padding-bottom: 10px;
-    width: 100%;
-    height: 20px;
-    font-size: 18px;
-    font-weight: 400;
-    text-align: center;
-    line-height: 20px;
-    /* color: var(--theme-color); */
+.huangli-hero + .huangli-card {
+    margin-top: 0;
+}
+.huangli-card {
+    margin: 10px 10px 0;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgb(90 60 30 / 8%);
+    overflow: hidden;
 }
 .huangli-shenwei {
     display: grid;
@@ -120,165 +183,258 @@
 .huangli-shenwei-cell {
     display: grid;
     grid-template-rows: 35px 35px;
-    border: 1px solid #eee;
-    margin-left: -1px;
-    margin-top: -1px;
+    border-right: 1px solid #f0e6d8;
+    border-bottom: 1px solid #f0e6d8;
+    box-sizing: border-box;
+}
+.huangli-shenwei-cell:nth-child(4n) {
+    border-right: none;
+}
+.huangli-shenwei-cell:nth-child(n+5) {
+    border-bottom: none;
 }
 .huangli-shenwei-cell-top {
     margin-top: 10px;
     text-align: center;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     color: var(--theme-color);
 }
 .huangli-shenwei-cell-bottom {
     text-align: center;
     font-size: 14px;
+    color: #333;
 }
 .huangli-shenyiji {
     display: grid;
     grid-auto-flow: column;
-    grid-template-rows: 70px 85px;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto;
     width: 100%;
-    height: 140px;
+    min-height: 140px;
     box-sizing: border-box;
 }
 .huangli-shenyiji-cell3 {
-    grid-column-start: 2;
-    grid-column-end: 3;
-    grid-row-start: 1;
-    grid-row-end: 3;
-    border-width: 1px;
-    border-color: #eee;
-    border-style: solid;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fbf6ee;
+    border-left: 1px solid #f0e6d8;
+    border-right: 1px solid #f0e6d8;
     text-align: center;
-    vertical-align: middle;
-    margin-left: -1px !important;
-    margin-top: -1px !important;
+    box-sizing: border-box;
+    padding: 10px 4px;
 }
 .huangli-shenyiji-cell3-tp {
-    margin-top: 25px;
     text-align: center;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     color: var(--theme-color);
+    margin-bottom: 6px;
+}
+#huangli-pengzhu {
+    color: #5c4a3a;
+    line-height: 20px;
+    font-size: 13px;
 }
 .huangli-shenyiji-cell {
-    display: grid;
-    grid-template-rows: 35px 35px;
-    border: 1px solid #eee;
-    margin-left: -1px;
-    margin-top: -1px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 70px;
+    border-bottom: 1px solid #f0e6d8;
+    box-sizing: border-box;
+    padding: 8px 4px;
+}
+.huangli-shenyiji-cell:nth-child(2),
+.huangli-shenyiji-cell:nth-child(5) {
+    border-bottom: none;
 }
 .huangli-shenyiji-cell-top {
-    margin-top: 10px;
     text-align: center;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     color: var(--theme-color);
+    line-height: 22px;
 }
 .huangli-shenyiji-cell-bottom {
     text-align: center;
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 20px;
+    padding-top: 2px;
+    word-break: keep-all;
+}
+.huangli-shenyiji-ji .huangli-shenyiji-cell-top,
+.huangli-shenyiji-ji .huangli-shen-tag {
+    color: #1d6b2c;
+}
+.huangli-shenyiji-xiong .huangli-shenyiji-cell-top,
+.huangli-shenyiji-xiong .huangli-shen-tag {
+    color: #b42318;
+}
+.huangli-shen-tag {
+    display: inline-block;
+    margin: 1px 2px;
+    font-size: 13px;
+    line-height: 18px;
+}
+.huangli-hour-card {
+    margin-bottom: 8px;
 }
 .huangli-shicheng {
     display: grid;
-    grid-template-columns: 17% 6.916% 6.916% 6.916% 6.916% 6.916% 6.916% 6.916% 6.916% 6.916% 6.916% 6.916% 6.916%;
+    grid-template-columns: 42px repeat(12, 1fr);
+    gap: 3px;
     width: 100%;
-    height: 80px;
-    margin-top: 15px;
-    border-width: 1px;
-    border-color: #eee;
-    border-style: solid;
-    padding: 10px;
+    min-height: 80px;
+    padding: 10px 6px 8px;
     box-sizing: border-box;
+    align-items: stretch;
 }
 .huangli-shicheng-jx {
-    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
     color: var(--theme-color);
+    line-height: 16px;
 }
 .huangli-shicheng-cell {
     text-align: center;
-    font-size: 14px;
-    color: #000;
+    font-size: 13px;
+    line-height: 16px;
+    color: #333;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 5px 0 4px;
+    background: #f7f3ec;
+}
+.huangli-shicheng-cell-ji {
+    background: #eef7ef;
+}
+.huangli-shicheng-cell-xiong {
+    background: #fbeeee;
+}
+.huangli-shicheng-gan,
+.huangli-shicheng-zhi {
+    display: block;
+}
+.huangli-shicheng-luck-ji {
+    color: #0a9a28;
+}
+.huangli-shicheng-luck-xiong {
+    color: #c40000;
 }
 .huangli-shicheng-cell-current {
     font-weight: bold;
-    color: var(--theme-color);
+    background: var(--theme-color);
+    color: #fff;
+}
+.huangli-shicheng-cell-current .huangli-shicheng-luck-ji,
+.huangli-shicheng-cell-current .huangli-shicheng-luck-xiong {
+    color: #fff;
 }
 .huangli-shicheng-cell-current::after {
-    content: '';
-    width: 0;
-    height: 0;
-    top: -15px;
-    left: 0px;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-bottom: 6px solid var(--theme-color);
-    position: relative;
+    content: none;
 }
 .huangli-shicheng-hour {
-    border-width: 1px;
-    border-color: #eee;
-    border-style: solid;
-    height: 40px;
-    padding: 10px;
+    min-height: 36px;
+    padding: 8px 12px 4px;
     box-sizing: border-box;
+    line-height: 20px;
+    font-size: 14px;
+    font-weight: 600;
 }
 .huangli-shicheng-congsha {
-    border-width: 1px;
-    border-color: #eee;
-    border-style: solid;
-    height: 40px;
-    padding: 10px;
+    min-height: 32px;
+    padding: 0 12px 8px;
     box-sizing: border-box;
+    line-height: 20px;
+    font-size: 13px;
+    color: #666;
 }
 .huangli-shicheng-yiji {
     display: grid;
-    /* grid-template-rows: 40px 40px; */
-    grid-template-columns: 40px auto;
+    grid-template-columns: 28px auto;
+    grid-row-gap: 8px;
+    align-items: start;
     width: 100%;
-    /* height: 80px; */
-    border-width: 1px;
-    border-color: #eee;
-    border-style: solid;
-    padding: 10px;
+    border-top: 1px solid #f0e6d8;
+    padding: 10px 12px 12px;
     box-sizing: border-box;
 }
-.huangli-shicheng-y {
-    font-size: 12px;
-    color: #fff;
-    width:20px;
-    height: 15px;
-    border-radius: 15px;
-    border-width: 1px;
-    border-color: green;
-    border-style: solid;
-    background-color: green;
-    text-align: center;
-}
+.huangli-shicheng-y,
 .huangli-shicheng-j {
     font-size: 12px;
     color: #fff;
-    width:20px;
-    height: 15px;
-    border-radius: 15px;
+    width: 22px;
+    height: 22px;
+    line-height: 20px;
+    border-radius: 22px;
     border-width: 1px;
-    border-color: red;
     border-style: solid;
-    background-color: red;
     text-align: center;
+    box-sizing: border-box;
+    margin-top: 1px;
 }
-.huangli-shicheng-yi {
-    font-size: 14px;
-    color: #000;
+.huangli-shicheng-y {
+    border-color: #1d6b2c;
+    background-color: #1d6b2c;
 }
+.huangli-shicheng-j {
+    border-color: #b42318;
+    background-color: #b42318;
+}
+.huangli-shicheng-yi,
 .huangli-shicheng-ji {
     font-size: 14px;
     color: #000;
+    line-height: 22px;
+    word-break: keep-all;
+}
+.huangli-shicheng-yi .yueli-yiji-item,
+.huangli-shicheng-ji .yueli-yiji-item {
+    display: inline-block;
+    margin: 2px 3px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: 20px;
+}
+.huangli-shicheng-yi .yueli-yiji-item {
+    background: #e8f6ea;
+    color: #1d6b2c;
+}
+.huangli-shicheng-ji .yueli-yiji-item {
+    background: #fdeeee;
+    color: #b42318;
+}
+.huangli-shicheng-yi .yueli-yiji-item + .yueli-yiji-item::before,
+.huangli-shicheng-ji .yueli-yiji-item + .yueli-yiji-item::before {
+    content: none;
+}
+@media screen and (max-width: 360px) {
+    #huangli-ymdw {
+        font-size: 16px;
+    }
+    .huangli-date {
+        font-size: 34px;
+        line-height: 42px;
+    }
+    .huangli-shicheng {
+        grid-template-columns: 34px repeat(12, 1fr);
+        gap: 2px;
+        padding: 8px 4px 6px;
+    }
+    .huangli-shicheng-cell,
+    .huangli-shicheng-jx {
+        font-size: 12px;
+        line-height: 15px;
+    }
 }
 
 
@@ -311,7 +467,7 @@
     font-size: 200px;
     font-weight: bold;
     color: var(--theme-color);
-    opacity: .2;
+    opacity: .08;
     top: 75px;
     right: 20%;
     left: 20%;
@@ -352,6 +508,10 @@
     text-align: center;
     overflow: hidden;
     margin: 0;
+}
+.yueli-week:first-child,
+.yueli-week:last-child {
+    color: var(--theme-color);
 }
 
 .yueli-day {
@@ -430,6 +590,10 @@
     *font-size: 10px;
 }
 
+.yueli-day-today {
+    border-radius: 10px;
+    background-color: #fdeeee;
+}
 .yueli-day-active {
     border-radius: 10px;
     background-color: var(--theme-color) !important;
@@ -448,20 +612,26 @@
     opacity: 0.45
 }
 
+.yueli-detail {
+    padding: 10px 10px 6px;
+}
+.yueli-card {
+    margin: 0 0 10px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgb(90 60 30 / 8%);
+    overflow: hidden;
+}
 .yueli-day-info {
     display: grid;
     grid-template-columns: 50% 12.5% 12.5% 12.5% 12.5%;
-    padding: 0px;
+    align-items: center;
+    padding: 8px 0;
     width: 100%;
-    height: 80px;
+    min-height: 80px;
     background: #fff;
     color: #000;
-    vertical-align: middle;
-    border-top-width: 1px;
-    border-top-color: #eee;
-    border-top-style: solid;
-    padding-top: 5px;
-    padding-bottom: 5px;
+    box-sizing: border-box;
 }
 .yueli-day-info-ymd {
     text-align: center;
@@ -478,10 +648,10 @@
 }
 .yueli-day-info-ymd-nl {
     text-align: center;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: bold;
     line-height: 35px;
-    color: #000;
+    color: var(--theme-color);
 }
 .yueli-day-info-ymd-fest {
     text-align: center;
@@ -508,15 +678,32 @@
 
 .yueli-day-yiji {
     display: table;
-    padding: 5px;
+    padding: 8px 6px;
     box-sizing: border-box;
     width: 100%;
-    height: 64px;
+    min-height: 64px;
     background: #fff;
     color: #000;
-    border-top-width: 1px;
-    border-top-color: #eee;
-    border-top-style: solid;
+}
+.yueli-day-yiji .yueli-yiji-item {
+    display: inline-block;
+    margin: 2px 3px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: 20px;
+    white-space: nowrap;
+}
+.yueli-day-yiji .yueli-day-yiji-yi-txt .yueli-yiji-item {
+    background: #e8f6ea;
+    color: #1d6b2c;
+}
+.yueli-day-yiji .yueli-day-yiji-ji-txt .yueli-yiji-item {
+    background: #fdeeee;
+    color: #b42318;
+}
+.yueli-day-yiji .yueli-yiji-item + .yueli-yiji-item::before {
+    content: none;
 }
 .yueli-day-yiji-yi-grid {
     display: table-row;
@@ -582,96 +769,138 @@
 }
 .yueli-day-yiji-yi-txt{
     display: table-cell;
-    /* line-height: 16px; */
     font-size: 14px;
-    /* width: 100%; */
     color: #000;
     padding: 5px;
+    line-height: 22px;
     word-wrap: break-word;
-    word-break: break-all;
+    word-break: keep-all;
 }
 .yueli-day-yiji-ji-txt {
     display: table-cell;
-    /* line-height: 16px; */
     font-size: 14px;
-    /* width: 100%; */
     color: #000;
     padding: 5px;
+    line-height: 22px;
     word-wrap: break-word;
-    word-break: break-all;
+    word-break: keep-all;
+}
+.yueli-yiji-item {
+    white-space: nowrap;
+}
+.yueli-yiji-item + .yueli-yiji-item::before {
+    content: " • ";
+    white-space: normal;
 }
 .yueli-day-fest-list {
     display: block;
     width: 100%;
-    border-top-width: 1px;
-    border-top-color: #eee;
-    border-top-style: solid;
-    padding-top: 5px;
+    padding: 6px 4px;
     background-color: #fff;
+    box-sizing: border-box;
 }
 .yueli-day-fest-item {
-    display: inline-block;
-    width: 40%;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: 50%;
     font-size: 14px;
-    line-height: 14px;
+    line-height: 18px;
     color: #000;
-    padding: 5px;
-    padding-left: 20px;
+    padding: 5px 6px 5px 10px;
     overflow: hidden;
     white-space: nowrap;
     word-break: keep-all;
+    box-sizing: border-box;
+}
+.yueli-fest-tag {
+    flex: 0 0 auto;
+    display: inline-block;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+.yueli-fest-tag-fo {
+    background: #fdeeee;
+    color: #b42318;
+}
+.yueli-fest-tag-dao {
+    background: #f4efe6;
+    color: #8a5a12;
+}
+.yueli-fest-tag-jie {
+    background: #e8f1fc;
+    color: #1a73e8;
 }
 .yueli-day-fest-item .yueli-fest-marquee {
     display: inline-block;
-    max-width: calc(100% - 1.7em);
-    vertical-align: top;
+    max-width: 100%;
+    min-width: 0;
+    vertical-align: middle;
+}
+.yueli-day-fest-item-tagged .yueli-fest-marquee {
+    max-width: calc(100% - 24px);
 }
 .yueli-day-fest-item-holiday{
     color:#1a73e8;
-    font-size:16px;
-    font-weight:bold;
 }
 .yueli-day-fest-item-feastday{
-    color: red;
-    font-size:16px;
-    font-weight:bold;
+    color: #c40000;
 }
 .yueli-day-fest-item-fastday{
-    color: #23c237;
-    font-size:16px;
-    font-weight:bold;
+    color: #1d6b2c;
 }
 .yueli-hour-bar {
     display: grid;
-    grid-template-columns: 8.333% 8.333% 8.333% 8.333% 8.333% 8.333% 8.333% 8.333% 8.333% 8.333% 8.333% 8.333%;
+    grid-template-columns: repeat(12, 1fr);
     width: 100%;
-    justify-items: center;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    justify-items: center;
+    justify-items: stretch;
+    padding-top: 8px;
+    padding-bottom: 8px;
     background-color: #fff;
 }
 .yueli-hour{
-    width: 20px;
-    height: 20px;
-    line-height: 20px;
-    border-radius: 20px;
-    border-width: 1px;
-    border-color: var(--theme-color);
-    border-style: solid;
-    background-color: #fff;
-    text-align: center;
-    font-size: 12px;
-    color: var(--theme-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    border: none;
+    background-color: transparent;
     cursor: pointer;
 }
-.yueli-hour:hover{
+.yueli-hour span{
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    line-height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--theme-color);
+    background-color: #fff;
+    text-align: center;
+    font-size: 13px;
+    color: var(--theme-color);
+    box-sizing: border-box;
+}
+.yueli-hour:hover span,
+.yueli-hour-active span{
     background-color: var(--theme-color);
+    border-color: var(--theme-color);
     color: #fff;
 }
-.yueli-hour-active{
-    background-color: var(--theme-color);
-    color: #fff;
+@media screen and (max-width: 360px) {
+    .yueli-hour span{
+        width: 24px;
+        height: 24px;
+        line-height: 22px;
+        font-size: 12px;
+    }
 }
 
 

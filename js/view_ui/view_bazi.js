@@ -375,6 +375,12 @@
         }
         if (data.index == 2) {//详盘
             $(".app-params-ctrl").show();
+            // 详盘从隐藏切回可见时，强制按 table 布局，避免流年表宽度收缩
+            if (lunianTableSwitch) {
+                $("#liunianTable").css("display", "table");
+            } else {
+                $("#liunianTable2").css("display", "table");
+            }
         } else {
             $(".app-params-ctrl").hide();
         }
@@ -1124,13 +1130,13 @@
         if (!lunianTableSwitch) {
             $("#liunianSwitchBtn").removeClass("app-liunian-switch-off");
             $("#liunianSwitchBtn").addClass("app-liunian-switch-on");
-            $("#liunianTable").show();//流年大表
+            $("#liunianTable").css("display", "table");//流年大表
             $("#liunianTable2").hide();//流年小表
             lunianTableSwitch = true;
         } else {
             $("#liunianSwitchBtn").removeClass("app-liunian-switch-on");
             $("#liunianSwitchBtn").addClass("app-liunian-switch-off");
-            $("#liunianTable2").show();
+            $("#liunianTable2").css("display", "table");
             $("#liunianTable").hide();
             lunianTableSwitch = false;
         }
@@ -2360,6 +2366,11 @@
         lunianTableSwitch = !showallliunian;
         switchLiunianTableFunc();
         layui.viewmgr.showView('view_bazi');
+        if (lunianTableSwitch) {
+            $("#liunianTable").css("display", "table");
+        } else {
+            $("#liunianTable2").css("display", "table");
+        }
         setTimeout(chartResize, 200);
         });
     }

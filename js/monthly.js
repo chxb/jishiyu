@@ -39,8 +39,29 @@ layui.define(function (exports) {
     function festMarqueeHtml(text){
         return "<span class='yueli-fest-marquee'><span class='yueli-fest-marquee-text'>"+text+"</span></span>";
     }
-    function festItemHtml(dotClass, title, text){
-        return "<div class='yueli-day-fest-item' title='"+title+"'><span class='"+dotClass+"'> ● </span>"+festMarqueeHtml(text)+"</div>";
+    function festTagClass(tag){
+        if( tag === "佛" ){
+            return "yueli-fest-tag-fo";
+        }
+        if( tag === "道" ){
+            return "yueli-fest-tag-dao";
+        }
+        return "yueli-fest-tag-jie";
+    }
+    function holidayTag(name){
+        if( name && /纪念|殉难|事变|公祭|胜利日/.test(name) ){
+            return "纪";
+        }
+        return "节";
+    }
+    function festItemHtml(itemClass, title, text, tag){
+        var tagHtml = "";
+        var taggedClass = "";
+        if( tag ){
+            tagHtml = "<span class='yueli-fest-tag "+festTagClass(tag)+"'>"+tag+"</span>";
+            taggedClass = " yueli-day-fest-item-tagged";
+        }
+        return "<div class='yueli-day-fest-item "+itemClass+taggedClass+"' title='"+title+"'>"+tagHtml+festMarqueeHtml(text)+"</div>";
     }
     function calendarFestHtml(fest, extraClass){
         extraClass = extraClass ? (" "+extraClass) : "";
@@ -54,6 +75,46 @@ layui.define(function (exports) {
             }
         }
         return null;
+    }
+    function yijiHtml(list, emptyText){
+        if( !list || list.length === 0 ){
+            return emptyText;
+        }
+        var html = "";
+        for( var i=0;i<list.length;i++ ){
+            html += "<span class='yueli-yiji-item'>"+list[i]+"</span>";
+        }
+        return html;
+    }
+    function shenTagHtml(list){
+        var html = "";
+        var max = Math.min(list.length, 6);
+        for( var i=0;i<max;i++ ){
+            html += "<span class='huangli-shen-tag'>"+list[i]+"</span>";
+        }
+        return html;
+    }
+    function huangliBaziHtml(bazi){
+        function pillar(gan, zhi, suffix){
+            return "<span class='"+wuxingStyle(tianganWuxing(gan))+"'>"+gan+"</span>"+
+                "<span class='"+wuxingStyle(dizhiWuxing(zhi))+"'>"+zhi+"</span>"+suffix;
+        }
+        return pillar(bazi.getYearGan(), bazi.getYearZhi(), "年 ")+
+            pillar(bazi.getMonthGan(), bazi.getMonthZhi(), "月 ")+
+            pillar(bazi.getDayGan(), bazi.getDayZhi(), "日 ")+
+            pillar(bazi.getTimeGan(), bazi.getTimeZhi(), "时");
+    }
+    function huangliLuckHtml(luck){
+        var cls = luck === "吉" ? "huangli-shicheng-luck-ji" : "huangli-shicheng-luck-xiong";
+        return "<span class='"+cls+"'>"+luck+"</span>";
+    }
+    function currentHuangliHour(selectedHour){
+        if( typeof selectedHour === "number" ){
+            return selectedHour;
+        }
+        var hour = (new Date()).getHours();
+        hour = hour%2==0 ? hour : hour+1;
+        return hour==24 ? 0 : hour;
     }
 
     var monthlyObj = {
@@ -105,6 +166,14 @@ layui.define(function (exports) {
                 that.huangliInfo(newSolar);
                 document.getElementById("huangli-date").bindDate = curDate;
             });
+
+            $(".huangli-shicheng").off("click.huangliHour").on("click.huangliHour", ".huangli-shicheng-cell", function(){
+                if( !that.currentSolar ) return;
+                var hour = parseInt($(this).attr("h"), 10);
+                if( isNaN(hour) ) return;
+                that.huangliHour = hour;
+                that.huangliInfo(that.currentSolar);
+            });
             
             $("#yueli").on("click", function(e){
                 if( !e || !e.target ) return;
@@ -129,11 +198,7 @@ layui.define(function (exports) {
             
             $(".yueli-hour").on("click", function(e){
                 if( !e || !e.target ) return;
-                var dom = null;
-                if( e.target.className == "yueli-hour" ){
-                    dom = e.target;
-                }
-                if( !dom ) return;
+                var dom = this;
                 if( that.last_active_hour ){
                     that.last_active_hour.removeClass("yueli-hour-active");
                 }
@@ -201,6 +266,7 @@ layui.define(function (exports) {
         jinri: function(){
             var now = new Date();
             var solar = Solar.fromDate(now);
+            this.huangliHour = undefined;
             this.dayInfo(solar);
         }
         ,
@@ -227,35 +293,19 @@ layui.define(function (exports) {
         }
         ,
         huangliInfo: function(solar){
-            var now = new Date();
-            var hour = now.getHours();
-            hour = hour%2==0?hour:hour+1;
-            hour = hour==24?0:hour;
+            var hour = currentHuangliHour(this.huangliHour);
             var nowSolar = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), hour, 0, 0);
             var lunar = nowSolar.getLunar();
             var bazi = lunar.getEightChar();
             this.currentSolar = nowSolar;
 
-            var yi = lunar.getDayYi();
-            if( yi&&yi.length>0 ){
-                $('#huangli-day-yiji-yi-txt').html(yi.join(" • "));
-            }else{
-                $('#huangli-day-yiji-yi-txt').html("无");
-            }
-            var ji = lunar.getDayJi();
-            if( ji&&ji.length>0 ){
-                $('#huangli-day-yiji-ji-txt').html(ji.join(" • "));
-            }else{
-                $('#huangli-day-yiji-ji-txt').html("(无)");
-            }
+            $('#huangli-day-yiji-yi-txt').html(yijiHtml(lunar.getDayYi(), "无"));
+            $('#huangli-day-yiji-ji-txt').html(yijiHtml(lunar.getDayJi(), "(无)"));
 
             $("#huangli-ymdw").html(nowSolar.getYear()+"年"+nowSolar.getMonth()+"月"+nowSolar.getDay()+"日 星期"+nowSolar.getWeekInChinese());
             $(".huangli-date").html(lunar.getMonthInChinese()+"月"+lunar.getDayInChinese());
-            $(".huangli-bazi").html(
-                bazi.getYearGan()+bazi.getYearZhi()+"年 " +
-                bazi.getMonthGan()+bazi.getMonthZhi()+"月 " +
-                bazi.getDayGan()+bazi.getDayZhi()+"日 " +
-                bazi.getTimeGan()+bazi.getTimeZhi()+"时")
+            $("#huangli-solar").html(nowSolar.getYear()+"年"+nowSolar.getMonth()+"月"+nowSolar.getDay()+"日 · 星期"+nowSolar.getWeekInChinese());
+            $(".huangli-bazi").html(huangliBaziHtml(bazi));
 
             $(".huangli-jieqi").text(lunar.getJieQi()||"");
 
@@ -270,25 +320,9 @@ layui.define(function (exports) {
             $("#huangli-yanggui").text(lunar.getDayPositionYangGuiDesc()+ " " + lunar.getDayPositionYangGui());
             
             $("#huangli-taishen").text(lunar.getDayPositionTai());
-            var tmp = lunar.getDayJiShen();
-            var txt = "";
-            for (var i=0, j=tmp.length; i<j; i++){
-                if( i>5 ) break;
-                if( i>0 ) txt+=" "
-                if( i==3 ) txt+= "<br/>";
-                txt += tmp[i];
-            }
-            $("#huangli-jishen").html(txt);
+            $("#huangli-jishen").html(shenTagHtml(lunar.getDayJiShen()));
             $("#huangli-congsha").text("冲"+lunar.getDayChongShengXiao()+" 煞"+lunar.getDaySha());
-            var tmp = lunar.getDayXiongSha();
-            var txt = "";
-            for (var i=0, j=tmp.length; i<j; i++){
-                if( i>5 ) break;
-                if( i>0 ) txt+=" "
-                if( i==3 ) txt+= "<br/>";
-                txt += tmp[i];
-            }
-            $("#huangli-xiongshen").html(txt);
+            $("#huangli-xiongshen").html(shenTagHtml(lunar.getDayXiongSha()));
             var pzgan = lunar.getPengZuGan().split("");
             var pzzhi = lunar.getPengZuZhi().split("");
             $("#huangli-pengzhu").html(pzgan[0]+pzgan[1]+pzgan[2]+pzgan[3]+"<br/>"+
@@ -297,22 +331,26 @@ layui.define(function (exports) {
                                         pzzhi[4]+pzzhi[5]+pzzhi[6]+pzzhi[7]);
             for( var i=0;i<24;i+=2 ){
                 var timeObj = LunarTime.fromYmdHms(lunar.getYear(), lunar.getMonth(), lunar.getDay(), i , 0,0);
-                var hourItem = $(".huangli-shicheng-cell[h='"+i+"'");
-                hourItem.html(timeObj.getGan()+"<br/>"+timeObj.getZhi()+"<br/>"+timeObj.getTianShenLuck()+"<br/>");
-                hourItem.removeClass("huangli-shicheng-cell-current");
+                var hourItem = $(".huangli-shicheng-cell[h='"+i+"']");
+                var luck = timeObj.getTianShenLuck();
+                hourItem.html("<span class='huangli-shicheng-gan'>"+timeObj.getGan()+"</span>"+
+                    "<span class='huangli-shicheng-zhi'>"+timeObj.getZhi()+"</span>"+
+                    huangliLuckHtml(luck));
+                hourItem.removeClass("huangli-shicheng-cell-current huangli-shicheng-cell-ji huangli-shicheng-cell-xiong");
+                hourItem.addClass(luck === "吉" ? "huangli-shicheng-cell-ji" : "huangli-shicheng-cell-xiong");
                 if( timeObj.getZhi()==lunar.getTimeZhi() ){
                     hourItem.addClass("huangli-shicheng-cell-current");
                 }
             }
-            $(".huangli-shicheng-hour").html(lunar.getTimeInGanZhi()+"时 "+TIME_RANGE[bazi.getTimeZhi()]+" "+lunar.getTimeTianShenLuck());
+            $(".huangli-shicheng-hour").html(lunar.getTimeInGanZhi()+"时 "+TIME_RANGE[bazi.getTimeZhi()]+" "+huangliLuckHtml(lunar.getTimeTianShenLuck()));
             $(".huangli-shicheng-congsha").html("冲"+lunar.getTimeChongShengXiao()+" 煞"+lunar.getTimeSha()+"&nbsp;&nbsp;&nbsp;&nbsp;"+
                 "财神"+lunar.getTimePositionCaiDesc() + " "+
                 "喜神"+lunar.getTimePositionXiDesc() + " "+
                 "福神"+lunar.getTimePositionFuDesc() + " "+
                 "阳贵"+lunar.getTimePositionYangGuiDesc()
             );
-            $(".huangli-shicheng-yi").html(lunar.getTimeYi().join(" "));
-            $(".huangli-shicheng-ji").html(lunar.getTimeJi().join(" "));
+            $(".huangli-shicheng-yi").html(yijiHtml(lunar.getTimeYi(), "无"));
+            $(".huangli-shicheng-ji").html(yijiHtml(lunar.getTimeJi(), "(无)"));
 
         }
         ,
@@ -330,7 +368,7 @@ layui.define(function (exports) {
             }else if( nowSolar.getFestivals().length>0 ){
                 fest = nowSolar.getFestivals()[0];
             }else{
-                fest = "-";
+                fest = "";
             }
             if( !!lunar.getJieQi() ){
                 fest = lunar.getJieQi();
@@ -354,90 +392,81 @@ layui.define(function (exports) {
             
             this.baziInfo(lunar);
 
-            var yi = lunar.getDayYi();
-            if( yi&&yi.length>0 ){
-                $('#yueli-day-yiji-yi-txt').html(yi.join(" • "));
-            }else{
-                $('#yueli-day-yiji-yi-txt').html("无");
-            }
-            var ji = lunar.getDayJi();
-            if( ji&&ji.length>0 ){
-                $('#yueli-day-yiji-ji-txt').html(ji.join(" • "));
-            }else{
-                $('#yueli-day-yiji-ji-txt').html("(无)");
-            }
+            $('#yueli-day-yiji-yi-txt').html(yijiHtml(lunar.getDayYi(), "无"));
+            $('#yueli-day-yiji-ji-txt').html(yijiHtml(lunar.getDayJi(), "(无)"));
             var f = "";
             var fests = [];
             fests = nowSolar.getOtherFestivals();
             fests&&fests.forEach(function(e){
                 if( e === "长津湖战役胜利日" ){
-                    f += festItemHtml("yueli-day-fest-item-holiday", e, e);
+                    f += festItemHtml("yueli-day-fest-item-holiday", e, e, holidayTag(e));
                 }
             });
             fests = lunar.getJieQi();
             if( fests ) {
-                f += festItemHtml("yueli-day-fest-item-holiday", fests, fests);
+                f += festItemHtml("yueli-day-fest-item-holiday", fests, fests, "气");
             };
             fests = lunar.getFestivals();
             fests&&fests.forEach(function(e){
-                f += festItemHtml("yueli-day-fest-item-holiday", e, e);
+                f += festItemHtml("yueli-day-fest-item-holiday", e, e, holidayTag(e));
             });
             fests = nowSolar.getFestivals();
             fests&&fests.forEach(function(e){
-                f += festItemHtml("yueli-day-fest-item-holiday", e, e);
+                f += festItemHtml("yueli-day-fest-item-holiday", e, e, holidayTag(e));
             });
             fests = nowSolar.getOtherFestivals();
             fests&&fests.forEach(function(e){
                 if( e !== "长津湖战役胜利日" ){
-                    f += festItemHtml("yueli-day-fest-item-holiday", e, e);
+                    f += festItemHtml("yueli-day-fest-item-holiday", e, e, holidayTag(e));
                 }
             });
             fests = lunar.getFoto().getFestivals();
             fests&&fests.forEach(function(e){
-                f += festItemHtml("yueli-day-fest-item-feastday", "(佛)"+e, "(佛)"+e);
+                f += festItemHtml("yueli-day-fest-item-feastday", e, e, "佛");
             });
             if(lunar.getFoto().isDayZhaiTen()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(佛)十斋日", "(佛)十斋日");
+                f += festItemHtml("yueli-day-fest-item-fastday", "十斋日", "十斋日", "佛");
             }
             if(lunar.getFoto().isDayZhaiSix()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(佛)六斋日", "(佛)六斋日");
+                f += festItemHtml("yueli-day-fest-item-fastday", "六斋日", "六斋日", "佛");
             }
             if(lunar.getFoto().isDayZhaiGuanYin()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(佛)观音斋", "(佛)观音斋");
+                f += festItemHtml("yueli-day-fest-item-fastday", "观音斋", "观音斋", "佛");
             }
             if(lunar.getFoto().isDayZhaiShuoWang()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(佛)朔望斋", "(佛)朔望斋");
+                f += festItemHtml("yueli-day-fest-item-fastday", "朔望斋", "朔望斋", "佛");
             }
             fests = lunar.getTao().getFestivals();
             fests&&fests.forEach(function(e){
-                f += festItemHtml("yueli-day-fest-item-feastday", "(道)"+e, "(道)"+e);
+                f += festItemHtml("yueli-day-fest-item-feastday", e, e, "道");
             });
             if(lunar.getTao().isDaySanHui()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(道)三会日", "(道)三会日");
+                f += festItemHtml("yueli-day-fest-item-fastday", "三会日", "三会日", "道");
             }
             if(lunar.getTao().isDaySanYuan()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(道)三元日", "(道)三元日");
+                f += festItemHtml("yueli-day-fest-item-fastday", "三元日", "三元日", "道");
             }
             if(lunar.getTao().isDayBaJie()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(道)八节日", "(道)八节日");
+                f += festItemHtml("yueli-day-fest-item-fastday", "八节日", "八节日", "道");
             }
             if(lunar.getTao().isDayWuLa()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(道)五腊日", "(道)五腊日");
+                f += festItemHtml("yueli-day-fest-item-fastday", "五腊日", "五腊日", "道");
             }
             if(lunar.getTao().isDayBaHui()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(道)八会日", "(道)八会日");
+                f += festItemHtml("yueli-day-fest-item-fastday", "八会日", "八会日", "道");
             }
             if(lunar.getTao().isDayMingWu()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(道)明戊日", "(道)明戊日");
+                f += festItemHtml("yueli-day-fest-item-fastday", "明戊日", "明戊日", "道");
             }
             if(lunar.getTao().isDayAnWu()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(道)暗戊日", "(道)暗戊日");
+                f += festItemHtml("yueli-day-fest-item-fastday", "暗戊日", "暗戊日", "道");
             }
             if(lunar.getTao().isDayTianShe()){
-                f += festItemHtml("yueli-day-fest-item-fastday", "(道)天赦日", "(道)天赦日");
+                f += festItemHtml("yueli-day-fest-item-fastday", "天赦日", "天赦日", "道");
             }
 
             $("#yueli-day-fest-list").html(f);
+            $(".yueli-fest-card").toggle(!!f);
             this.applyFestMarquee();
         }
         ,
@@ -490,8 +519,9 @@ layui.define(function (exports) {
                     fest = changjinFest;
                 }
                 var dfDay = !!fest?fest:(1 == dl.getDay()?dl.getMonthInChinese()+"月":dl.getDayInChinese());
+                var todayClass = (d.getYear()==todaySolar.getYear() && d.getMonth()==todaySolar.getMonth() && d.getDay()==todaySolar.getDay()) ? " yueli-day-today" : "";
                 if( d.getMonth()==currentMonth ){
-                    s += '<div class="yueli-day '+((d.getWeek()==0||d.getWeek()==6)?"yueli-day-weekend":"")+'" y="'+d.getYear()+'" m="'+d.getMonth()+'" d="'+d.getDay()+'">';
+                    s += '<div class="yueli-day '+((d.getWeek()==0||d.getWeek()==6)?"yueli-day-weekend":"")+todayClass+'" y="'+d.getYear()+'" m="'+d.getMonth()+'" d="'+d.getDay()+'">';
                     s += d.getDay();
                     if( fest ){
                         s += calendarFestHtml(fest);
@@ -502,7 +532,7 @@ layui.define(function (exports) {
                     s += '<span class="yueli-day-ganzhi">' + dl.getDayInGanZhi() + '</span>';
                     s += '</div>';
                 }else{
-                    s += '<div class="yueli-day yueli-day-notcurrent '+((d.getWeek()==0||d.getWeek()==6)?"yueli-day-weekend":"")+'" y="'+d.getYear()+'" m="'+d.getMonth()+'" d="'+d.getDay()+'">';
+                    s += '<div class="yueli-day yueli-day-notcurrent '+((d.getWeek()==0||d.getWeek()==6)?"yueli-day-weekend":"")+todayClass+'" y="'+d.getYear()+'" m="'+d.getMonth()+'" d="'+d.getDay()+'">';
                     s += d.getDay();
                     if( fest ){
                         s += calendarFestHtml(fest, "yueli-day-notcurrent");
@@ -514,18 +544,16 @@ layui.define(function (exports) {
                 }
             }
             $('#yueli').html(s);
-            // hightlight today
-            if( todaySolar.getMonth()==currentMonth ){
-                var y = todaySolar.getYear();
-                var m = todaySolar.getMonth();
-                var d = todaySolar.getDay();
-                var dom = $(".yueli-day[y="+y+"][m="+m+"][d="+d+"]");
-                if( dom ){
-                    dom.addClass("yueli-day-active");
-                    $(dom.children()).addClass("yueli-day-children-active");
-                    this.last_active_day = dom;
-                    this.dayInfo(todaySolar);
-                }
+            var pickSolar = todaySolar;
+            if( todaySolar.getYear()!=mm.getYear() || todaySolar.getMonth()!=currentMonth ){
+                pickSolar = Solar.fromYmd(mm.getYear(), currentMonth, 1);
+            }
+            var pickDom = $(".yueli-day[y="+pickSolar.getYear()+"][m="+pickSolar.getMonth()+"][d="+pickSolar.getDay()+"]");
+            if( pickDom.length ){
+                pickDom.addClass("yueli-day-active");
+                $(pickDom.children()).addClass("yueli-day-children-active");
+                this.last_active_day = pickDom;
+                this.dayInfo(pickSolar);
             }
             this.applyFestMarquee();
 
@@ -543,17 +571,17 @@ layui.define(function (exports) {
                     wrap.style.removeProperty("--yueli-fest-duration");
                     text.style.transform = "";
                 }
-                var activeNodes = document.querySelectorAll(".yueli-day-active .yueli-fest-marquee, #yueli-day-fest-list .yueli-fest-marquee");
-                for( var j=0;j<activeNodes.length;j++ ){
-                    var activeWrap = activeNodes[j];
-                    var activeText = activeWrap.querySelector(".yueli-fest-marquee-text");
-                    if( !activeText ){ continue; }
-                    var overflow = activeText.scrollWidth - activeWrap.clientWidth;
+                var marqueeNodes = document.querySelectorAll(".yueli-fest-marquee");
+                for( var j=0;j<marqueeNodes.length;j++ ){
+                    var marqueeWrap = marqueeNodes[j];
+                    var marqueeText = marqueeWrap.querySelector(".yueli-fest-marquee-text");
+                    if( !marqueeText ){ continue; }
+                    var overflow = marqueeText.scrollWidth - marqueeWrap.clientWidth;
                     if( overflow > 1 ){
-                        activeWrap.style.setProperty("--yueli-fest-overflow", overflow + "px");
+                        marqueeWrap.style.setProperty("--yueli-fest-overflow", overflow + "px");
                         var duration = Math.max(4, Math.min(12, overflow / 18 + 3));
-                        activeWrap.style.setProperty("--yueli-fest-duration", duration + "s");
-                        activeWrap.classList.add("is-scrolling");
+                        marqueeWrap.style.setProperty("--yueli-fest-duration", duration + "s");
+                        marqueeWrap.classList.add("is-scrolling");
                     }
                 }
             };
